@@ -26,8 +26,8 @@
 - [Aman Spa](https://www.aman.com/spa) — retreat の静寂と自然素材の写真扱い
 - [zen place pilates](https://zenplace.co.jp/) — 「整える」の語り口
 - [SaunaLab](https://saunalab.jp/) — サウナ文化サイトのトーン
-- `../seasidebookshop/fuyunagi/` — 和の静の構造
-- `../vintage-sundries/mingei/` — 縦組み・余白・明朝の系譜
+- [seasidebookshop/fuyunagi](https://github.com/torifo/design-seasidebookshop-fuyunagi) — 和の静の構造
+- [vintage-sundries/mingei](https://github.com/torifo/design-vintage-sundries-mingei) — 縦組み・余白・明朝の系譜
 
 ## 公開
 
