@@ -3,7 +3,7 @@
 **Status:** Approved
 **Author:** torifo
 **Created:** 2026-05-24
-**Updated:** 2026-05-24
+**Updated:** 2026-12-24
 
 ---
 
@@ -41,7 +41,7 @@
 |----|-------------|----------|
 | FR-01 | ヒーローは木目・石・湯気のソフトな静止画＋縦組み明朝の店名 | P0 |
 | FR-02 | 施設紹介：サウナ室／水風呂／外気浴ととのいスペース／ピラティススタジオ／瞑想室 の5区画 | P0 |
-| FR-03 | 「ととのうフロー」を 入浴 → サウナ → 水風呂 → 外気浴 → 休 の5ステップで図示 | P0 |
+| FR-03 | 「ととのうフロー」を 入浴 → サウナ → 水風呂 → 外気浴 → 休 の5ステップで図示。丸に張った水の水位で、段が進むことを見せる | P0 |
 | FR-04 | 週間クラス表（ピラティス／ヨガ／瞑想／呼吸法／軽い有酸素） | P0 |
 | FR-05 | 料金プラン：ドロップイン／月会員／個室会員 の3段（煽りなしのトーン） | P0 |
 | FR-06 | 「整える」哲学を語る短文セクション（明朝、行間広め、余白多め） | P1 |
@@ -57,13 +57,13 @@
 | Decision | Chosen | Rationale | Rejected |
 |----------|--------|-----------|----------|
 | 配色 | 墨 × 苔 × 木 × 生成り（off-white） | retreat の自然素材感を出すソフトパレット | 黒×赤×ネオン（鍛えるジム表現） |
-| 主見出し書体 | Shippori Mincho B1（縦組み可） | 和の静けさと余白に明朝の細い縦画が効く | 太いゴシック（力みすぎる） |
-| 本文書体 | Noto Sans JP Light + Inter Light | 細字で「静寂」を担保 | Bold 多用 |
-| 写真トーン | 低彩度・低コントラスト・湯気の白み | Aman Spa 的な瞑想的閲覧 | 高彩度のジム広告写真 |
+| 主見出し書体 | Shippori Mincho B1 の 400（縦組み可。300 は無い書体） | 和の静けさと余白に明朝の細い縦画が効く | 太いゴシック（力みすぎる） |
+| 本文書体 | Noto Sans JP（本文 300、小さな字 400。ラテン文字も同じ書体） | 細字で「静寂」を担保し、小さな字だけ読める太さにする | Bold 多用 |
+| 写真トーン | 低彩度・低コントラスト・湯気の白み。中身が説明文と合う写真だけを使う | Aman Spa 的な瞑想的閲覧 | 高彩度のジム広告写真、部屋や人の説明と合わない写真 |
 | 装飾 | 罫線一本 + 大きな余白 + 縦組み | 障子・床の間の見立て | グラデ・シャドウ・派手なボタン |
 | CTA トーン | 「ご予約」「見学のご案内」 | 静かな招きの言葉 | 「今すぐ申し込む」「無料体験！」 |
-| ヒーロー演出 | 湯気の slow fade in（4s） | 「ととのう」までの間の表現 | カルーセル・自動再生動画 |
-| ナビ | 上部にロゴ、リンクは縦の細罫で区切る | 余白の支配を崩さない | メガメニュー |
+| ヒーロー演出 | 湯気でくもった窓のような写真（ぼかし 5px＋白い幕）と、湯気の slow fade in（4s） | 「ととのう」までの間の表現。地の濃淡をならし、上の細い字も読める | カルーセル・自動再生動画 |
+| ナビ | 上部にロゴ、リンクは縦の細罫で区切る。759px 以下は、白い麻ののれんが下りるメニュー | 余白の支配を崩さない | メガメニュー、ただの白い箱 |
 
 ---
 
@@ -75,34 +75,58 @@
   --sumi:    #1c1a17;   /* 墨（本文・見出し） */
   --kinari:  #f1ece2;   /* 生成り（背景） */
   --shoji:   #e8e2d3;   /* 障子（セクション背景） */
-  --koke:    #5a6b4a;   /* 苔（アクセント） */
-  --mokume:  #8c6a4a;   /* 木目（補助） */
-  --ishi:    #b7b1a4;   /* 石（罫線・補助テキスト） */
+  --koke:    #536444;   /* 苔（アクセント。文字・主ボタン・水） */
+  --mokume:  #8c6a4a;   /* 木目（飾り） */
+  --ishi:    #b7b1a4;   /* 石（罫線・飾り） */
   --yuge:    #ffffff;   /* 湯気（白み） */
+
+  /* 文字用。色相は同じで、生成り・障子の上で 4.5:1 以上 */
+  --sumi-2:     #47433c;   /* 本文の二段目 */
+  --mokume-ink: #755737;
+  --ishi-ink:   #625d52;
 
   /* Typography */
   --font-mincho: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif;
-  --font-sans:   'Noto Sans JP', 'Inter', system-ui, sans-serif;
+  --font-sans:   'Noto Sans JP', system-ui, sans-serif;
   --font-kana:   'Klee One', 'Shippori Mincho B1', serif;
 
   /* Rhythm */
-  --space-xl: clamp(4rem, 8vw, 8rem);
-  --space-lg: clamp(2.5rem, 5vw, 5rem);
-  --space-md: 1.5rem;
-  --leading-body: 2.1;       /* 行間広め（静寂） */
-  --tracking-mincho: 0.08em; /* 明朝の縦画を活かす字間 */
+  --pad:  clamp(1.2rem, 4vw, 3rem); /* 頁の左右 */
+  --sec:  4rem;                     /* 節の上下（841px 以上は 6rem） */
+  --head: 4rem;                     /* 頭の帯（760px 以上は 5rem） */
 
   /* Lines */
-  --rule: 1px solid var(--ishi);
+  --line: rgba(28, 26, 23, .16);
+  --rule: 1px solid var(--line);
 }
 
-/* 見出しは細く・大きく・字間広め */
-h1, h2 {
-  font-family: var(--font-mincho);
-  font-weight: 300;
-  letter-spacing: var(--tracking-mincho);
-}
+/* 本文は行間広め（静寂） */
+body { line-height: 2.1; letter-spacing: .04em; }
+
+/* 見出しは細く・大きく・字間広め（字間は h1 .12em、h2・h3 .18em） */
+h1, h2, h3 { font-family: var(--font-mincho); font-weight: 400; }
 ```
+
+---
+
+## ボタンと配置の決まり（2026-12）
+
+| 項目 | 決めた値 |
+|---|---|
+| ボタンの大きさ | 標準＝文字 16px・高さ 52px（`.btn`）。小＝文字 14px・高さ 46px（`.menu-btn`。スマホのメニューだけ） |
+| 太さ・角丸 | 太さ 400、角丸 0 |
+| 主ボタン | 苔の塗り（`.btn.primary`）。料金の「月会員」と、招きの「ご予約」だけ |
+| 並べ方 | 560px 以下は縦に積んで幅をそろえる。広い画面は同じ幅で横に並べる |
+| 頭の帯 | 1 行。高さ 64px（760px 以上は 80px）。飛んだ先は帯の下 8px に止める |
+| メニュー | 759px 以下は `popover` ののれん（白い布 6 枚・縦書き・右から読む）。760px 以上は同じ一覧を横に並べる |
+| 節の間隔 | 上下 64px（841px 以上は 96px）。左右は `--pad` で、見出し・カード・表の左端をそろえる |
+| 五つの間 | 1 列 → 660px で 2 列（最後の 1 枚は全幅）→ 1000px で上に 3 枚・下に 2 枚 |
+| クラス表 | 759px 以下は 1 行を 2 段に組み、横に流さずに四つの欄を見せる |
+| 文字の色 | 線と印は `--ishi`・`--mokume`、文字は `--ishi-ink`・`--mokume-ink`。本文の二段目は `--sumi-2` |
+| 文字の大きさ | 本文 15.2px 以上（広い画面の順序の説明だけ 14px）、添え書き 12px 以上 |
+| 折れ方 | 見出しは `.ph`、本文は文節に `<wbr>` を置いて `word-break: keep-all` |
+| その店らしい動き | 「ととのうまでの順序」の五つの丸の水位。手本は UI Moments の Tide Progress。水位が 1/5 ずつ高くなり、最後の「休」で満ちる。ばねで目標へ寄り、揺れてから静まって止まる |
+| 写真 | 説明文と 1 枚ずつ照らして選ぶ。`srcset` は 480・800・1200、最初の写真だけ `fetchpriority="high"` |
 
 ---
 
@@ -117,7 +141,6 @@ h1, h2 {
 - [Shippori Mincho B1](https://fonts.google.com/specimen/Shippori+Mincho+B1) — 主見出し（明朝、縦組み対応）
 - [Klee One](https://fonts.google.com/specimen/Klee+One) — 引用・キャプション（手書き風楷書）
 - [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP) — 本文
-- [Inter](https://fonts.google.com/specimen/Inter) — ラテン併記
 
 ### 同シリーズ参照
 - [fitness-gym 親 README](../README.md)

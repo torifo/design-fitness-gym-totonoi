@@ -4,166 +4,242 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>蒼 AOI WELLNESS HOUSE — 整えるジム｜サウナ・ピラティス・瞑想</title>
-  <meta name="description" content="鍛えるのではなく、整える。サウナ・水風呂・外気浴・ピラティス・瞑想を主軸とした、retreat の静けさを湛えた都市型ウェルネスハウス。" />
+  <meta name="description" content="鍛えるのではなく、整える。サウナ・水風呂・外気浴・ピラティス・瞑想を主軸とした、リトリートの静けさを湛えた都市型ウェルネスハウス。" />
+  <meta name="theme-color" content="#f1ece2" />
+  <link rel="canonical" href="https://design.fitness-gym-totonoi.riumu.net/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14.5' fill='%23f1ece2' stroke='%23536444' stroke-width='2'/%3E%3Cpath d='M2.4 17q6.8-4.4 13.6 0t13.6 0a13.6 13.6 0 0 1-27.2 0z' fill='%23536444'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="蒼 AOI WELLNESS HOUSE — 鍛えるのではなく、整える時間を。" />
+  <meta property="og:description" content="鍛えるのではなく、整える。サウナ・水風呂・外気浴・ピラティス・瞑想を主軸とした、リトリートの静けさを湛えた都市型ウェルネスハウス。" />
+  <meta property="og:url" content="https://design.fitness-gym-totonoi.riumu.net/" />
+  <meta property="og:image" content="https://design.fitness-gym-totonoi.riumu.net/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="白い光の差す部屋に、縦書きの「ととのう」と、「鍛えるのではなく、整える時間を。」の見出し" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@300;400;500;700&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500&family=Klee+One&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :where(html,body){
-      line-break:strict;
-      word-break:normal;
-      overflow-wrap:break-word;
-      hanging-punctuation:allow-end;
-    }
-    :where(h1,h2,h3,h4,p,li,dt,dd,figcaption,blockquote,a,span,small,strong,em){
-      line-break:strict;
-      word-break:auto-phrase;
-      overflow-wrap:break-word;
-    }
-    :where(h1,h2,h3,h4,[class*=title],[class*=brand],[class*=label]){text-wrap:balance}
-    :where(p,li,dd,figcaption){text-wrap:pretty}
 
     :root{
-      /* Palette — 墨・苔・木・障子 */
-      --sumi:    #1c1a17;
-      --kinari:  #f1ece2;
-      --shoji:   #e8e2d3;
-      --koke:    #5a6b4a;
-      --mokume:  #8c6a4a;
-      --ishi:    #b7b1a4;
-      --yuge:    #ffffff;
+      /* 色：墨・苔・木・障子。-ink は同じ色相のまま文字用に濃くしたもの（生成り・障子の上で 4.5:1 以上） */
+      --sumi:       #1c1a17;
+      --sumi-2:     #47433c;
+      --kinari:     #f1ece2;
+      --shoji:      #e8e2d3;
+      --koke:       #536444;
+      --mokume:     #8c6a4a;
+      --mokume-ink: #755737;
+      --ishi:       #b7b1a4;
+      --ishi-ink:   #625d52;
+      --yuge:       #ffffff;
+      --line:       rgba(28,26,23,.16);
 
-      /* Typography */
+      /* 書体 */
       --font-mincho: 'Shippori Mincho B1','Hiragino Mincho ProN',serif;
-      --font-sans:   'Noto Sans JP','Inter',system-ui,sans-serif;
+      --font-sans:   'Noto Sans JP',system-ui,sans-serif;
       --font-kana:   'Klee One','Shippori Mincho B1',serif;
 
-      /* Rhythm */
-      --space-xl: clamp(4rem,8vw,8rem);
-      --space-lg: clamp(2.5rem,5vw,5rem);
-      --space-md: 1.5rem;
-      --leading-body: 2.1;
-      --tracking-mincho: 0.08em;
-
-      --rule: 1px solid rgba(28,26,23,.18);
+      /* 間合い */
+      --pad:  clamp(1.2rem,4vw,3rem);   /* 頁の左右 */
+      --sec:  4rem;                     /* 節の上下 */
+      --head: 4rem;                     /* 頭の帯の高さ */
+      --rule: 1px solid var(--line);
+      --ease: cubic-bezier(.16,1,.3,1);
     }
+    @media(min-width:760px){:root{--head:5rem}}
+    @media(min-width:841px){:root{--sec:6rem}}
 
-    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 8px);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
     body{
       background:var(--kinari);
       color:var(--sumi);
       font-family:var(--font-sans);
       font-weight:300;
-      line-height:var(--leading-body);
+      line-height:2.1;
       letter-spacing:.04em;
       font-variant-numeric:lining-nums proportional-nums;
-      overflow-x:hidden;
+      line-break:strict;
+      word-break:normal;
+      overflow-wrap:break-word;
+      hanging-punctuation:allow-end;
     }
-    @media(max-width:767px){
-      body{line-height:clamp(1.7,2.1vw,2.1)}
-    }
+    :where(h1,h2,h3,blockquote){text-wrap:balance}
+    /* 本文は、文節の切れ目に置いた <wbr> と句読点の後でだけ折れる */
+    :where(p,li,dd,figcaption){word-break:keep-all;text-wrap:pretty}
 
     a{color:inherit;text-decoration:none}
-    img{display:block;max-width:100%;height:auto}
+    ul,ol{list-style:none}
+    img{display:block;width:100%;height:100%;object-fit:cover}
 
-    *:focus-visible{
-      outline:2px solid var(--koke);
-      outline-offset:3px;
-      border-radius:2px;
+    :focus-visible{outline:2px solid var(--koke);outline-offset:3px}
+
+    /* 共通：見出しと、その下の英字 */
+    h1,h2,h3{font-family:var(--font-mincho);font-weight:400;line-height:1.4}
+    :is(h2,h3) small{
+      display:block;
+      margin-top:.7rem;
+      font:400 .75rem/1.5 var(--font-sans);
+      letter-spacing:.34em;
+      color:var(--mokume-ink);
     }
 
-    /* 共通：見出し */
-    h1,h2,h3,h4{
-      font-family:var(--font-mincho);
-      font-weight:300;
-      letter-spacing:var(--tracking-mincho);
-    }
-
-    /* 数値（価格・時刻） */
     .num{font-variant-numeric:tabular-nums lining-nums}
-
-    /* 改行禁止 */
     .nowrap{white-space:nowrap}
+    /* 語のまとまり。折れるときは、この切れ目で折れる */
+    .ph{display:inline-block}
 
-    /* ─── ヘッダー ─── */
-    header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:1.5rem clamp(1.2rem,4vw,3rem);
+    .skip{
+      position:fixed;top:0;left:var(--pad);z-index:60;
+      display:flex;align-items:center;min-height:46px;padding:0 1.4rem;
+      background:var(--sumi);color:var(--kinari);
+      font:400 1rem/1 var(--font-mincho);letter-spacing:.2em;
+      translate:0 -110%;transition:translate .2s var(--ease);
+    }
+    .skip:focus{translate:0 8px}
+
+    /* ─── ボタン（標準 16px／高さ 52px の一種類。メニューだけ 14px／46px） ─── */
+    .btn{
+      --fill:var(--sumi);--on:var(--kinari);
+      display:flex;align-items:center;justify-content:center;
+      min-height:52px;padding:.5rem 2.2rem;
+      border:1px solid currentColor;
+      font:400 1rem/1.4 var(--font-mincho);
+      letter-spacing:.3em;text-indent:.3em;white-space:nowrap;
+      background:linear-gradient(var(--fill),var(--fill)) 50% 100%/100% 0 no-repeat;
+      transition:background-size .32s var(--ease),color .2s,border-color .2s,scale .2s var(--ease);
+    }
+    .btn.primary{background-color:var(--koke);border-color:var(--koke);color:var(--kinari)}
+    @media(hover:hover){.btn:hover{background-size:100% 100%;border-color:var(--fill);color:var(--on)}}
+    .btn:active{scale:.97;transition-duration:.08s}
+
+    /* ─── 頭の帯 ─── */
+    .site-head{
+      position:sticky;top:0;z-index:50;
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;
+      min-height:var(--head);
+      padding-inline:var(--pad);
       border-bottom:var(--rule);
       background:var(--kinari);
-      position:sticky;top:0;z-index:50;
-      backdrop-filter:saturate(110%) blur(6px);
     }
     .brand{
-      font-family:var(--font-mincho);
-      font-weight:500;
-      font-size:clamp(1.25rem,2vw,1.6rem);
-      letter-spacing:.22em;
-      line-height:1.1;
-      white-space:nowrap;
+      display:inline-flex;flex-direction:column;justify-content:center;gap:.45em;
+      min-height:46px;
+      font:500 1.25rem/1.1 var(--font-mincho);
+      letter-spacing:.22em;white-space:nowrap;
+      transition:opacity .2s,scale .2s var(--ease);
     }
-    .brand small{
-      display:block;
-      font-family:var(--font-sans);
-      font-size:.5em;
-      letter-spacing:.42em;
-      color:var(--mokume);
-      margin-top:.5em;
-      font-weight:400;
+    .brand small{font:400 .75rem/1 var(--font-sans);letter-spacing:.2em;color:var(--mokume-ink)}
+    .brand:active{scale:.98;transition-duration:.08s}
+    @media(hover:hover){.brand:hover{opacity:.7}}
+
+    .menu-btn{
+      display:inline-flex;align-items:center;gap:.7rem;
+      min-height:46px;padding:0 0 0 .8rem;
+      border:0;background:none;color:inherit;cursor:pointer;
+      font:400 .875rem/1 var(--font-mincho);letter-spacing:.2em;white-space:nowrap;
+      transition:scale .2s var(--ease);
     }
-    nav ul{
-      list-style:none;
-      display:flex;
-      gap:0;
-      font-family:var(--font-mincho);
-      font-size:.82rem;
-      letter-spacing:.28em;
+    .menu-btn:active{scale:.97;transition-duration:.08s}
+    .menu-btn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.2}
+    .menu-btn path{transform-box:fill-box;transform-origin:center;transition:translate .28s var(--ease),rotate .28s var(--ease)}
+    .site-nav:has(:popover-open) .menu-btn path:first-child{translate:0 4px;rotate:45deg}
+    .site-nav:has(:popover-open) .menu-btn path:last-child{translate:0 -4px;rotate:-45deg}
+
+    /* 狭い画面：帯の下へ、白い麻ののれんが下りる。上の端はひと続き、下は六枚に分かれる */
+    @media(max-width:759.98px){
+      #site-menu{
+        position:fixed;inset:var(--head) var(--pad) auto;
+        width:auto;height:11.5rem;margin:0;padding:0;border:0;overflow:visible;
+        writing-mode:vertical-rl;gap:3px;
+        color:var(--sumi);
+        background:
+          linear-gradient(var(--mokume),var(--mokume)) 0 0/100% 2px no-repeat,
+          linear-gradient(var(--yuge),var(--yuge)) 0 0/100% 1.5rem no-repeat;
+        opacity:0;translate:0 -10px;
+        transition-property:opacity,translate,display,overlay;
+        transition-duration:.28s;
+        transition-timing-function:var(--ease);
+        transition-behavior:allow-discrete;
+      }
+      #site-menu:popover-open{display:flex;flex-direction:column;opacity:1;translate:0 0}
+      #site-menu li{flex:1 1 0;display:grid}
+      #site-menu a{
+        display:grid;place-items:center;
+        font:400 1.0625rem/1 var(--font-mincho);
+        letter-spacing:.3em;text-indent:.3em;
+        background:
+          linear-gradient(var(--mokume),var(--mokume)) 0 0/100% 2px no-repeat,
+          linear-gradient(var(--yuge),var(--yuge)) 0 0/100% 1.5rem no-repeat,
+          linear-gradient(90deg,rgba(28,26,23,.06),transparent 20% 80%,rgba(28,26,23,.05)),
+          var(--yuge);
+        box-shadow:0 14px 22px -14px rgba(28,26,23,.35);
+        scale:1 .84;transform-origin:50% 0;
+        transition:scale .32s var(--ease) calc(var(--i)*22ms),translate .15s;
+      }
+      #site-menu:popover-open a{scale:1 1}
+      #site-menu a:active{translate:0 4px;color:var(--koke)}
+      #site-menu a:focus-visible{outline-offset:-6px}
+      /* 帯から下の頁は、湯気に沈むように白くなる */
+      #site-menu::backdrop{
+        inset:4rem 0 0;
+        background:rgba(241,236,226,0);
+        transition-property:background-color,display,overlay;
+        transition-duration:.28s;
+        transition-behavior:allow-discrete;
+      }
+      #site-menu:popover-open::backdrop{background:rgba(241,236,226,.72)}
+      @starting-style{
+        #site-menu:popover-open{opacity:0;translate:0 -10px}
+        #site-menu:popover-open a{scale:1 .84}
+        #site-menu:popover-open::backdrop{background:rgba(241,236,226,0)}
+      }
     }
-    nav li{
-      padding:0 clamp(.7rem,1.6vw,1.4rem);
-      border-right:1px solid rgba(28,26,23,.22);
+    /* 広い画面：同じ一覧を、縦の細い線で区切って横に並べる */
+    @media(min-width:760px){
+      .brand{font-size:1.5rem}
+      .brand small{letter-spacing:.42em}
+      .menu-btn{display:none}
+      #site-menu{position:static;display:flex;width:auto;height:auto;margin:0;padding:0;border:0;overflow:visible;background:none;color:inherit}
+      #site-menu li{padding-inline:clamp(.7rem,1.6vw,1.4rem)}
+      #site-menu li:not(:last-child){background:linear-gradient(var(--line),var(--line)) 100% 50%/1px 1.7rem no-repeat}
+      #site-menu li:last-child{padding-right:0}
+      #site-menu a{font:400 .875rem/1 var(--font-mincho);letter-spacing:.26em}
     }
-    nav li:last-child{border-right:none;padding-right:0}
-    nav li:first-child{padding-left:0}
-    nav a{position:relative;padding:.2em 0;color:var(--sumi);transition:color .3s ease}
-    nav a:hover{color:var(--koke)}
-    @media(max-width:640px){
-      nav{display:none}
+
+    /* 文字だけのリンク：下の細い線が、左から伸びる */
+    #site-menu a,.foot-nav a{min-height:46px}
+    @media(min-width:760px){
+      #site-menu a,.foot-nav a{
+        display:inline-flex;align-items:center;
+        background:linear-gradient(currentColor,currentColor) 0 calc(50% + .85em)/0 1px no-repeat;
+        transition:background-size .3s var(--ease),color .2s;
+      }
+      #site-menu a:active,.foot-nav a:active{color:var(--koke);transition-duration:.08s}
     }
+    @media(min-width:760px) and (hover:hover){#site-menu a:hover,.foot-nav a:hover{background-size:calc(100% - .3em) 1px;color:var(--koke)}}
 
     /* ─── ヒーロー ─── */
     .hero{
       position:relative;
       display:grid;
-      grid-template-columns:minmax(220px,.42fr) 1fr;
+      grid-template-columns:minmax(220px,.42fr) minmax(0,1fr);
       gap:clamp(2rem,5vw,5rem);
-      padding:clamp(3.5rem,8vw,7rem) clamp(1.2rem,4vw,3rem) clamp(4rem,9vw,7rem);
+      padding:clamp(3.5rem,8vw,7rem) var(--pad) clamp(4rem,9vw,7rem);
       align-items:center;
-      overflow:hidden;
+      overflow:clip;
     }
-    @media(max-width:840px){
-      .hero{grid-template-columns:1fr;padding-top:clamp(2.5rem,6vw,5rem)}
-    }
-    .hero-image{
-      position:absolute;
-      inset:0;
-      z-index:0;
-      overflow:hidden;
-    }
-    .hero-image img{
-      width:100%;height:100%;object-fit:cover;
-      filter:grayscale(.45) contrast(.92) brightness(.95);
-      opacity:.32;
-    }
+    .hero-image{position:absolute;inset:0;overflow:clip}
+    /* 湯気でくもった窓。写真の細部を消し、上に乗る文字を読みやすくする */
+    .hero-image img{filter:blur(5px) grayscale(.45) contrast(.78) brightness(1.1);opacity:.34;scale:1.04}
     .hero-image::after{
       content:"";
       position:absolute;inset:0;
       background:
-        radial-gradient(ellipse at 30% 40%, rgba(255,255,255,.5), transparent 55%),
-        linear-gradient(180deg, rgba(241,236,226,.4), rgba(241,236,226,.8) 80%, rgba(241,236,226,.95));
+        radial-gradient(ellipse at 30% 40%,rgba(255,255,255,.5),transparent 55%),
+        linear-gradient(180deg,rgba(241,236,226,.7) 50%,rgba(241,236,226,.82) 80%,rgba(241,236,226,.95));
     }
     /* 湯気の slow fade in */
     .yuge{
@@ -172,11 +248,11 @@
       z-index:1;
       pointer-events:none;
       background:
-        radial-gradient(ellipse 60% 40% at 20% 80%, rgba(255,255,255,.55), transparent 65%),
-        radial-gradient(ellipse 50% 35% at 75% 70%, rgba(255,255,255,.4), transparent 60%),
-        radial-gradient(ellipse 40% 30% at 50% 50%, rgba(255,255,255,.35), transparent 70%);
+        radial-gradient(ellipse 60% 40% at 20% 80%,rgba(255,255,255,.55),transparent 65%),
+        radial-gradient(ellipse 50% 35% at 75% 70%,rgba(255,255,255,.4),transparent 60%),
+        radial-gradient(ellipse 40% 30% at 50% 50%,rgba(255,255,255,.35),transparent 70%);
       opacity:0;
-      animation:yugeFadeIn 4s ease-out 0.3s forwards;
+      animation:yugeFadeIn 4s ease-out .3s forwards;
       mix-blend-mode:screen;
     }
     @keyframes yugeFadeIn{
@@ -184,850 +260,351 @@
       100%{opacity:1;transform:translateY(0) scale(1)}
     }
     .hero-tate{
+      position:relative;z-index:2;
+      margin-left:auto;
+      max-height:min(72vh,620px);
       writing-mode:vertical-rl;
       -webkit-writing-mode:vertical-rl;
       text-orientation:mixed;
       font-family:var(--font-mincho);
-      font-weight:300;
+      font-weight:400;
       font-size:clamp(2.4rem,5vw,4rem);
       line-height:1.9;
       letter-spacing:.45em;
-      color:var(--sumi);
-      margin-left:auto;
-      max-height:min(72vh,620px);
-      position:relative;
-      z-index:2;
-    }
-    .hero-tate .kanji{
-      font-size:1.4em;
-      display:block;
-      line-height:1.25;
       white-space:nowrap;
-      word-break:keep-all;
-      overflow-wrap:normal;
     }
-    .hero-tate .sub{
-      font-size:.42em;
-      letter-spacing:.6em;
-      color:var(--mokume);
-      margin-top:1.5em;
-      display:block;
-    }
-    @media(max-width:840px){
-      .hero-tate{
-        writing-mode:horizontal-tb;
-        max-height:none;
-        margin:0;
-        font-size:clamp(2rem,7vw,3rem);
-        letter-spacing:.2em;
-        line-height:1.6;
-      }
-      .hero-tate .sub{margin-top:1em;letter-spacing:.4em}
-    }
+    .hero-tate .kanji{display:block;font-size:1.4em;line-height:1.25}
+    .hero-tate .sub{display:block;margin-top:1.5em;font-size:.3em;letter-spacing:.5em;color:var(--mokume-ink)}
 
     .hero-body{position:relative;z-index:2}
     .hero-body .eyebrow{
-      font-family:var(--font-mincho);
-      font-size:.78rem;
-      letter-spacing:.55em;
-      color:var(--koke);
-      margin-bottom:1.6rem;
       display:block;
+      margin-bottom:1.6rem;
+      font-family:var(--font-mincho);
+      font-weight:400;
+      font-size:.8rem;
+      letter-spacing:min(.55em,1.2vw);
+      white-space:nowrap;
+      color:var(--koke);
     }
     .hero-body h1{
-      font-family:var(--font-mincho);
-      font-weight:300;
       font-size:clamp(2.2rem,6vw,4.4rem);
-      line-height:1.4;
       letter-spacing:.12em;
       margin-bottom:clamp(1.5rem,3vw,2.5rem);
     }
-    .hero-body h1 .nowrap{white-space:nowrap}
-    .hero-body p.lead{
-      font-size:clamp(.95rem,1.3vw,1.05rem);
-      max-width:38em;
-      color:var(--sumi);
-      opacity:.85;
-      line-height:var(--leading-body);
-    }
+    .hero-body .lead{font-size:clamp(.95rem,1.3vw,1.05rem);max-width:38em;color:var(--sumi-2)}
     .hero-meta{
-      display:flex;
-      flex-wrap:wrap;
-      gap:1rem 2.5rem;
-      margin-top:clamp(2.5rem,5vw,4rem);
-      padding-top:1.6rem;
+      display:flex;flex-wrap:wrap;gap:.6rem 2.5rem;
+      margin-top:clamp(2.2rem,5vw,4rem);
+      padding-top:1.5rem;
       border-top:var(--rule);
       font-family:var(--font-mincho);
-      font-size:.8rem;
-      letter-spacing:.28em;
-      color:var(--ishi);
-    }
-    .hero-meta b{
-      color:var(--sumi);
       font-weight:400;
-      letter-spacing:.16em;
-      margin-left:.8em;
+      font-size:.875rem;
+      letter-spacing:.24em;
+      color:var(--ishi-ink);
     }
+    .hero-meta b{margin-left:.8em;font-weight:400;letter-spacing:.14em;color:var(--sumi)}
+    @media(max-width:840px){
+      .hero{grid-template-columns:minmax(0,1fr);padding-block:clamp(2.5rem,6vw,5rem) 3.5rem}
+      .hero-tate{writing-mode:horizontal-tb;max-height:none;margin:0;font-size:clamp(2rem,7vw,3rem);letter-spacing:.2em;line-height:1.6}
+      .hero-tate .sub{margin-top:1em;font-size:.42em;letter-spacing:.4em}
+    }
+    @media(max-width:480px){.hero-meta{flex-direction:column}}
+    /* 一行目の九文字が、いちばん狭い画面でも左右の余白の内側に収まる大きさ */
+    @media(max-width:419px){.hero-body h1{font-size:calc(.4rem + 6.6vw)}}
 
     /* ─── 章見出し共通 ─── */
     .section-head{
       display:grid;
       grid-template-columns:auto 1fr;
-      align-items:end;
+      align-items:baseline;
       gap:clamp(1.5rem,3vw,3rem);
-      padding:clamp(3rem,6vw,5rem) clamp(1.2rem,4vw,3rem) clamp(1.5rem,3vw,2.5rem);
+      padding:var(--sec) var(--pad) clamp(1.8rem,3vw,2.5rem);
       border-top:var(--rule);
-    }
-    @media(max-width:840px){
-      .section-head{grid-template-columns:1fr;align-items:flex-start;gap:.6rem}
     }
     .section-head .ord{
       font-family:var(--font-mincho);
-      font-weight:300;
+      font-weight:400;
       font-size:clamp(2.2rem,4vw,3.2rem);
-      color:var(--koke);
       line-height:1;
       letter-spacing:.04em;
       white-space:nowrap;
+      color:var(--koke);
     }
     .section-head .ord::after{
       content:"";
       display:inline-block;
-      width:1.8em;
-      height:1px;
-      background:var(--ishi);
+      width:1.8em;height:1px;
       margin:0 .8em .3em;
       vertical-align:middle;
-    }
-    .section-head h2{
-      font-family:var(--font-mincho);
-      font-weight:300;
-      font-size:clamp(1.7rem,3.2vw,2.6rem);
-      letter-spacing:.18em;
-      line-height:1.4;
-    }
-    .section-head h2 small{
-      display:block;
-      font-family:var(--font-sans);
-      font-weight:300;
-      font-size:.36em;
-      letter-spacing:.48em;
-      color:var(--mokume);
-      margin-top:1em;
-    }
-
-    .section-body{
-      padding:0 clamp(1.2rem,4vw,3rem) clamp(4rem,7vw,7rem);
-    }
-
-    /* ─── 施設紹介 ─── */
-    .shisetsu-grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));
-      gap:clamp(2rem,4vw,3rem);
-    }
-    .shitsu{
-      background:var(--shoji);
-      border:1px solid rgba(28,26,23,.14);
-      overflow:hidden;
-      display:flex;
-      flex-direction:column;
-    }
-    .shitsu-img{
-      aspect-ratio:4/3;
-      overflow:hidden;
       background:var(--ishi);
     }
-    .shitsu-img img{
-      width:100%;height:100%;object-fit:cover;
-      filter:grayscale(.3) contrast(.94);
-      transition:transform 1.2s ease;
+    .section-head h2{font-size:clamp(1.7rem,3.2vw,2.6rem);letter-spacing:.18em}
+    .section-head h2 small{font-size:clamp(.75rem,1.1vw,.9rem);letter-spacing:.42em}
+    @media(max-width:840px){
+      .section-head{grid-template-columns:1fr;gap:.6rem}
+      .section-head h2 small{letter-spacing:.34em}
     }
-    .shitsu:hover .shitsu-img img{transform:scale(1.03)}
-    .shitsu-cap{
-      padding:clamp(1.5rem,2.5vw,2rem);
-      flex:1;
-      display:flex;
-      flex-direction:column;
+    .section-body{padding:0 var(--pad) var(--sec)}
+
+    /* ─── 施設紹介（狭い＝1 列、中＝2 列、広い＝上に 3・下に 2 で左右の端をそろえる） ─── */
+    .shisetsu-grid,.pricing{display:grid;gap:clamp(1.5rem,3vw,2.5rem)}
+    @media(min-width:660px){
+      .shisetsu-grid,.pricing{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .shitsu:last-child,.plan:last-child{grid-column:1/-1}
+      .shitsu:last-child .shitsu-img{aspect-ratio:2/1}
     }
-    .shitsu-cap .no{
-      font-family:var(--font-mincho);
-      font-size:.7rem;
-      letter-spacing:.5em;
-      color:var(--mokume);
-      margin-bottom:.8rem;
+    @media(min-width:1000px){
+      .shisetsu-grid,.pricing{grid-template-columns:repeat(6,minmax(0,1fr))}
+      .shitsu,.plan,.plan:last-child{grid-column:span 2}
+      .shitsu:nth-child(n+4){grid-column:span 3}
+      .shitsu:nth-child(n+4) .shitsu-img{aspect-ratio:16/9}
     }
-    .shitsu-cap h3{
-      font-family:var(--font-mincho);
-      font-weight:400;
-      font-size:1.35rem;
-      letter-spacing:.18em;
-      line-height:1.4;
-      margin-bottom:.6rem;
-    }
-    .shitsu-cap h3 small{
-      display:block;
-      font-family:var(--font-sans);
-      font-weight:300;
-      font-size:.55em;
-      letter-spacing:.35em;
-      color:var(--mokume);
-      margin-top:.7em;
-    }
-    .shitsu-cap p{
-      font-size:.88rem;
-      line-height:1.95;
-      color:var(--sumi);
-      opacity:.82;
-      margin-top:auto;
-      padding-top:1rem;
-    }
+    .shitsu{display:flex;flex-direction:column;background:var(--shoji);border:var(--rule);overflow:clip}
+    .shitsu-img{aspect-ratio:4/3;overflow:hidden;background:var(--ishi)}
+    .shitsu-img img{filter:grayscale(.3) contrast(.94);transition:scale .9s var(--ease)}
+    @media(hover:hover){.shitsu:hover img{scale:1.03}}
+    .shitsu-cap{flex:1;display:flex;flex-direction:column;padding:clamp(1.5rem,2.5vw,2rem)}
+    .shitsu-cap .no{font:400 .8rem/1.6 var(--font-mincho);letter-spacing:.4em;color:var(--mokume-ink);margin-bottom:.7rem}
+    .shitsu-cap h3{font-size:1.35rem;letter-spacing:.18em}
+    .shitsu-cap p:not(.no){margin:1.1rem 0;font-size:.95rem;line-height:1.95;color:var(--sumi-2)}
     .shitsu-cap dl{
       display:grid;
       grid-template-columns:auto 1fr;
-      gap:.4rem 1rem;
-      font-family:var(--font-mincho);
-      font-size:.78rem;
-      letter-spacing:.18em;
-      color:var(--sumi);
-      opacity:.75;
-      margin-top:1rem;
+      gap:.3rem 1.2rem;
+      margin-top:auto;
       padding-top:1rem;
       border-top:1px dashed var(--ishi);
+      font-family:var(--font-mincho);
+      font-weight:400;
+      font-size:.875rem;
+      letter-spacing:.14em;
     }
-    .shitsu-cap dt{color:var(--mokume)}
-    .shitsu-cap dd{font-variant-numeric:tabular-nums}
+    .shitsu-cap dt{color:var(--mokume-ink)}
 
-    /* ─── ととのうフロー ─── */
+    /* ─── ととのうまでの順序 ─── */
     .flow-intro{
-      max-width:42em;
-      margin:0 auto clamp(2.5rem,5vw,4rem);
-      padding:0 clamp(1.2rem,4vw,3rem);
+      margin:0 auto clamp(2.2rem,4vw,3.5rem);
       font-family:var(--font-kana);
-      font-size:clamp(.95rem,1.3vw,1.05rem);
+      font-weight:400;
+      font-size:1rem;
       line-height:2.2;
-      letter-spacing:.12em;
+      letter-spacing:.1em;
       text-align:center;
-      color:var(--sumi);
     }
     .flow{
+      --c:clamp(6rem,9vw,7rem);   /* 丸の大きさ */
       display:grid;
-      grid-template-columns:repeat(5,1fr) ;
-      gap:0;
-      align-items:start;
+      grid-template-columns:repeat(5,minmax(0,1fr));
       max-width:1200px;
       margin:0 auto;
-      padding:0 clamp(1.2rem,4vw,3rem);
-      position:relative;
     }
-    @media(max-width:840px){
-      .flow{grid-template-columns:1fr;gap:1rem}
-    }
-    .step{
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      text-align:center;
-      padding:1.5rem .8rem;
-      position:relative;
-    }
-    .step .num{
-      font-family:var(--font-mincho);
-      font-weight:300;
-      font-size:.78rem;
-      letter-spacing:.5em;
-      color:var(--mokume);
-      margin-bottom:1.2rem;
-    }
+    .step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+    .step .no{height:1.4rem;margin-bottom:1rem;font:400 .85rem/1.4rem var(--font-mincho);color:var(--mokume-ink)}
     .step .circle{
-      width:clamp(5rem,9vw,7rem);
-      height:clamp(5rem,9vw,7rem);
-      border-radius:50%;
-      background:var(--shoji);
-      border:1px solid var(--ishi);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      margin-bottom:1.2rem;
       position:relative;
+      display:grid;place-items:center;
+      width:var(--c);height:var(--c);
+      margin-bottom:1.2rem;
+      border:1px solid var(--ishi);border-radius:50%;
+      background:var(--shoji);color:var(--koke);
+      overflow:clip;
     }
-    .step .circle svg{width:48%;height:48%;color:var(--koke)}
-    .step h3{
-      font-family:var(--font-mincho);
-      font-weight:400;
-      font-size:1.15rem;
-      letter-spacing:.22em;
-      line-height:1.5;
-      margin-bottom:.5rem;
-    }
-    .step .mins{
-      font-family:var(--font-mincho);
-      font-size:.72rem;
-      letter-spacing:.35em;
-      color:var(--mokume);
-      font-variant-numeric:tabular-nums;
-    }
-    .step p{
-      font-size:.78rem;
-      line-height:1.85;
-      color:var(--sumi);
-      opacity:.72;
-      margin-top:.8rem;
-      max-width:14em;
-    }
-    /* 矢印（横） */
+    .step .circle svg{width:48%;height:48%;fill:none;stroke:currentColor;stroke-width:1.4}
+    .step.rest .circle{background:var(--sumi);border-color:var(--sumi);color:var(--kinari)}
+    .step h3{font-size:1.2rem;letter-spacing:.22em;text-indent:.22em;line-height:1.5}
+    .step .mins{margin-top:.3rem;font:400 .875rem/1.6 var(--font-mincho);letter-spacing:.2em;text-indent:.2em;color:var(--mokume-ink)}
+    .step p{margin-top:.6rem;max-width:15em;font-size:.875rem;line-height:1.85;color:var(--sumi-2)}
     .step:not(:last-child)::after{
-      content:"→";
-      position:absolute;
-      top:calc(1.5rem + 1.2rem + 0.78em + clamp(5rem,9vw,7rem) / 2);
-      right:-.5em;
-      transform:translate(50%,-50%);
-      font-family:var(--font-mincho);
-      font-size:1.2rem;
-      color:var(--ishi);
-      z-index:1;
+      content:"→";content:"→" / "";
+      position:absolute;right:0;top:calc(2.4rem + var(--c)/2);
+      translate:50% -50%;
+      font:400 1.2rem/1 var(--font-mincho);
+      color:var(--ishi-ink);
     }
-    @media(max-width:840px){
-      .step:not(:last-child)::after{
-        content:"↓";
-        top:auto;
-        bottom:-1.2rem;
-        right:50%;
-        transform:translate(50%,0);
-      }
+    @media(max-width:999.98px){
+      .flow{grid-template-columns:minmax(0,1fr);gap:3.8rem}
+      .step p{font-size:.95rem}
+      .step:not(:last-child)::after{content:"↓";content:"↓" / "";right:50%;top:auto;bottom:-2.6rem;translate:50% 0}
     }
-    .step.rest .circle{background:var(--sumi);border-color:var(--sumi)}
-    .step.rest .circle svg{color:var(--kinari)}
+    /* 丸に張った水。水位は段が進むほど高く、最後の「休」で満ちる（動きは下の script） */
+    .step .circle .mizu{position:absolute;inset:0;width:100%;height:100%;stroke:var(--kinari)}
+    .mizu rect{fill:var(--koke);fill-opacity:.8;stroke:none}
+    .rest .mizu rect{fill:var(--sumi);fill-opacity:1}
+    .has-mizu .rest .circle{background:var(--shoji);border-color:var(--ishi);color:var(--koke)}
 
-    /* ─── クラス表 ─── */
-    .classes-wrap{
-      background:var(--shoji);
-      padding:clamp(2.5rem,5vw,4rem) clamp(1.5rem,4vw,3rem);
-      border:1px solid rgba(28,26,23,.14);
-      overflow-x:auto;
+    /* ─── 週間クラス ─── */
+    .classes-wrap{background:var(--shoji);padding:clamp(.6rem,2.5vw,2rem) clamp(1.3rem,4vw,3rem);border:var(--rule)}
+    .schedule{width:100%;border-collapse:collapse;font-size:.95rem}
+    .schedule th,.schedule td{padding:1.1rem .8rem;text-align:left;vertical-align:baseline;border-bottom:var(--rule)}
+    .schedule th{font:400 .85rem/1.6 var(--font-mincho);letter-spacing:.3em;white-space:nowrap;color:var(--mokume-ink);border-bottom-color:var(--sumi)}
+    .schedule tr:last-child td{border-bottom:0}
+    .schedule .time{font-family:var(--font-mincho);font-weight:400;letter-spacing:.08em;white-space:nowrap}
+    .schedule .class-name{font-family:var(--font-mincho);font-weight:400;letter-spacing:.12em}
+    .schedule .class-name small{display:block;font:400 .8rem/1.6 var(--font-sans);letter-spacing:.04em;color:var(--mokume-ink)}
+    .schedule .day{font-family:var(--font-mincho);font-weight:400;font-size:.875rem;letter-spacing:.18em;white-space:nowrap}
+    .schedule .guide{font-family:var(--font-kana);font-weight:400;letter-spacing:.05em;white-space:nowrap;color:var(--koke)}
+    /* 狭い画面：一行を二段に組み替え、横に流さずに四つの欄を全部見せる */
+    @media(max-width:759.98px){
+      .schedule,.schedule tbody{display:block}
+      .schedule thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      .schedule tr{display:grid;grid-template-columns:1fr 5.6rem;gap:.3rem 1rem;align-items:baseline;padding:1.1rem 0;border-bottom:var(--rule)}
+      .schedule tbody tr:last-child{border-bottom:0}
+      .schedule td{padding:0;border:0}
+      .schedule .class-name{grid-area:2/1}
+      .schedule .guide{grid-area:2/2}
     }
-    table.schedule{
-      width:100%;
-      border-collapse:collapse;
-      font-size:.85rem;
-      font-family:var(--font-sans);
-      min-width:640px;
-    }
-    table.schedule th,
-    table.schedule td{
-      padding:1rem .8rem;
-      text-align:left;
-      border-bottom:1px solid rgba(28,26,23,.12);
-      vertical-align:top;
-    }
-    table.schedule th{
-      font-family:var(--font-mincho);
-      font-weight:400;
-      font-size:.78rem;
-      letter-spacing:.35em;
-      color:var(--mokume);
-      border-bottom:1px solid var(--sumi);
-      padding-bottom:1.2rem;
-      white-space:nowrap;
-    }
-    table.schedule td.time{
-      font-family:var(--font-mincho);
-      font-variant-numeric:tabular-nums;
-      letter-spacing:.1em;
-      color:var(--sumi);
-      white-space:nowrap;
-      width:7rem;
-    }
-    table.schedule td.class-name{
-      font-family:var(--font-mincho);
-      font-weight:400;
-      letter-spacing:.12em;
-      color:var(--sumi);
-    }
-    table.schedule td.class-name small{
-      display:block;
-      font-family:var(--font-sans);
-      font-weight:300;
-      font-size:.78em;
-      letter-spacing:.04em;
-      color:var(--mokume);
-      margin-top:.3em;
-    }
-    table.schedule td.day{
-      font-family:var(--font-mincho);
-      font-size:.78rem;
-      letter-spacing:.25em;
-      color:var(--sumi);
-      opacity:.78;
-    }
-    table.schedule td.guide{
-      font-family:var(--font-kana);
-      font-size:.85rem;
-      letter-spacing:.05em;
-      color:var(--koke);
-    }
-    .classes-note{
-      margin-top:1.5rem;
-      font-family:var(--font-kana);
-      font-size:.85rem;
-      letter-spacing:.08em;
-      color:var(--sumi);
-      opacity:.7;
-      line-height:2;
-    }
+    .classes-note{margin-top:1.5rem;font-family:var(--font-kana);font-weight:400;font-size:.9rem;letter-spacing:.06em;line-height:2;color:var(--sumi-2)}
 
     /* ─── 料金 ─── */
-    .pricing{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));
-      gap:clamp(1.5rem,3vw,2rem);
-    }
-    .plan{
-      background:var(--yuge);
-      border:1px solid rgba(28,26,23,.14);
-      padding:clamp(2rem,3.5vw,2.8rem);
-      display:flex;
-      flex-direction:column;
-      position:relative;
-    }
+    .plan{display:flex;flex-direction:column;padding:clamp(1.8rem,3.2vw,2.6rem);background:var(--yuge);border:var(--rule)}
     .plan.featured{background:var(--shoji);border-color:var(--koke)}
-    .plan .label{
-      font-family:var(--font-mincho);
-      font-size:.78rem;
-      letter-spacing:.45em;
-      color:var(--mokume);
-      margin-bottom:1rem;
-    }
-    .plan h3{
-      font-family:var(--font-mincho);
-      font-weight:400;
-      font-size:1.5rem;
-      letter-spacing:.18em;
-      line-height:1.4;
-      margin-bottom:.4rem;
-    }
-    .plan h3 small{
-      display:block;
-      font-family:var(--font-sans);
-      font-weight:300;
-      font-size:.5em;
-      letter-spacing:.35em;
-      color:var(--mokume);
-      margin-top:.6em;
-    }
+    .plan .label{font:400 .85rem/1.6 var(--font-mincho);color:var(--mokume-ink);margin-bottom:.8rem}
+    .plan h3{font-size:1.5rem;letter-spacing:.18em}
     .plan .price{
-      font-family:var(--font-mincho);
-      font-weight:300;
-      font-size:clamp(2rem,3.5vw,2.6rem);
-      letter-spacing:.04em;
-      color:var(--sumi);
-      margin:1.5rem 0 .3rem;
-      font-variant-numeric:tabular-nums lining-nums;
-      white-space:nowrap;
+      margin:1.4rem 0 0;
+      font:400 clamp(2rem,3.4vw,2.6rem)/1.6 var(--font-mincho);
+      letter-spacing:.04em;white-space:nowrap;
     }
-    .plan .price .yen{font-size:.6em;margin-right:.1em;color:var(--mokume)}
-    .plan .price .unit{font-size:.42em;color:var(--mokume);letter-spacing:.2em;margin-left:.3em}
-    .plan ul{
-      list-style:none;
-      margin:1.5rem 0 2rem;
-      padding-top:1.5rem;
-      border-top:1px solid rgba(28,26,23,.14);
-      flex:1;
-    }
-    .plan li{
-      font-size:.88rem;
-      line-height:1.9;
-      padding:.5rem 0;
-      color:var(--sumi);
-      opacity:.85;
-      position:relative;
-      padding-left:1.2rem;
-    }
-    .plan li::before{
-      content:"・";
-      position:absolute;
-      left:0;
-      color:var(--koke);
-    }
-    .plan .cta{
-      display:inline-block;
-      font-family:var(--font-mincho);
-      font-size:.82rem;
-      letter-spacing:.4em;
-      padding:1rem 1.5rem;
-      border:1px solid var(--sumi);
-      color:var(--sumi);
-      text-align:center;
-      transition:all .4s ease;
-    }
-    .plan .cta:hover{background:var(--sumi);color:var(--kinari)}
-    .plan.featured .cta{background:var(--koke);color:var(--kinari);border-color:var(--koke)}
-    .plan.featured .cta:hover{background:var(--sumi);border-color:var(--sumi)}
+    .plan .price .yen{font-size:.6em;margin-right:.1em;color:var(--mokume-ink)}
+    .plan .price .unit{font-size:.42em;margin-left:.4em;letter-spacing:.2em;color:var(--mokume-ink)}
+    .plan ul{flex:1;margin:1.2rem 0 1.8rem;padding-top:1.2rem;border-top:var(--rule)}
+    .plan li{position:relative;padding:.45rem 0 .45rem 1.2rem;font-size:.95rem;line-height:1.8;color:var(--sumi-2)}
+    .plan li::before{content:"・";content:"・" / "";position:absolute;left:0;color:var(--koke)}
 
     /* ─── 哲学 ─── */
-    .tetsugaku{
-      background:var(--shoji);
-      padding:clamp(4rem,8vw,7rem) clamp(1.2rem,4vw,3rem);
-      text-align:center;
-      border-top:var(--rule);
-      border-bottom:var(--rule);
-    }
+    .tetsugaku{padding:var(--sec) var(--pad);background:var(--shoji);border-top:var(--rule);text-align:center}
     .tetsugaku blockquote{
+      margin:0 auto 2.2rem;
       font-family:var(--font-mincho);
-      font-weight:300;
-      font-size:clamp(1.4rem,2.6vw,2.1rem);
-      line-height:2.4;
-      letter-spacing:.22em;
-      color:var(--sumi);
-      max-width:28em;
-      margin:0 auto 2.5rem;
-      text-wrap:balance;
+      font-weight:400;
+      font-size:clamp(min(1.4rem,6.2vw),2.6vw,2.1rem);
+      line-height:2.3;
+      letter-spacing:.2em;
     }
-    .tetsugaku-body{
-      max-width:36em;
-      margin:0 auto;
-      font-size:clamp(.92rem,1.3vw,1rem);
-      line-height:var(--leading-body);
-      color:var(--sumi);
-      opacity:.85;
-    }
+    .tetsugaku-body{max-width:36em;margin:0 auto;font-size:clamp(.95rem,1.3vw,1rem);color:var(--sumi-2)}
     .tetsugaku-body p + p{margin-top:1.4em}
-    .tetsugaku cite{
-      display:block;
-      font-style:normal;
-      font-family:var(--font-kana);
-      font-size:.85rem;
-      letter-spacing:.3em;
-      color:var(--mokume);
-      margin-top:2.5rem;
-    }
-    .tetsugaku cite::before{content:"——  "}
+    .tetsugaku cite{display:block;margin-top:2.2rem;font:400 .9rem/2 var(--font-kana);letter-spacing:.24em;color:var(--mokume-ink)}
+    .tetsugaku cite::before{content:"――　";content:"――　" / ""}
 
-    /* ─── スタッフ ─── */
-    .staff{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));
-      gap:clamp(2rem,4vw,3rem);
+    /* ─── 案内する人 ─── */
+    .staff{display:grid;gap:clamp(2.5rem,4vw,3rem)}
+    @media(min-width:660px){.staff{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,4vw,3rem)}}
+    .person{display:flex;flex-direction:column}
+    .person-img{aspect-ratio:3/4;margin-bottom:1.4rem;overflow:hidden;background:var(--ishi)}
+    .person-img img{filter:grayscale(.6) contrast(.92) brightness(.98)}
+    .person .title{font:400 .85rem/1.6 var(--font-mincho);letter-spacing:.4em;white-space:nowrap;color:var(--koke);margin-bottom:.5rem}
+    .person h3{font-size:1.4rem;letter-spacing:.16em}
+    .person .yomi{margin:.3rem 0 1rem;font:400 .75rem/1.6 var(--font-sans);letter-spacing:.28em;color:var(--mokume-ink)}
+    .person p:not(.yomi){font-size:.95rem;line-height:1.95;color:var(--sumi-2)}
+    .person figcaption{margin-top:1rem;font-family:var(--font-kana);font-weight:400;font-size:.9rem;letter-spacing:.06em;line-height:1.85;color:var(--sumi-2)}
+
+    /* ─── ご案内 ─── */
+    .access{display:grid;gap:clamp(2.5rem,5vw,5rem)}
+    @media(min-width:841px){.access{grid-template-columns:1fr 1fr;align-items:start}}
+    .access-info h3{font-size:1.5rem;letter-spacing:.18em;padding-bottom:1rem;border-bottom:var(--rule)}
+    .access-info dl{margin-top:.8rem}
+    .access-info dl div{display:grid;grid-template-columns:3.6rem 1fr;align-items:baseline;padding-block:.55rem}
+    .access-info dt{font:400 .875rem/1.9 var(--font-mincho);letter-spacing:.24em;color:var(--mokume-ink)}
+    .access-info dd{font-size:.95rem;line-height:1.9;letter-spacing:.06em}
+    /* 「ご予約」から来たとき、電話と予約の二行をしばらく淡く照らす */
+    #yoyaku:target,#yoyaku:target + div{animation:tomoru 3s ease-out .5s both}
+    @keyframes tomoru{0%,45%{background:rgba(83,100,68,.16)}100%{background:transparent}}
+    .mochimono{background:var(--shoji);padding:clamp(1.5rem,3.5vw,2.8rem);border:var(--rule)}
+    .mochimono h3{font-size:1.3rem;letter-spacing:.18em;margin-bottom:.8rem}
+    .mochimono li{position:relative;padding:.8rem 0 .8rem 1.7rem;font-size:.95rem;line-height:1.7;border-bottom:1px dashed var(--ishi)}
+    .mochimono li::before{content:"◯";content:"◯" / "";position:absolute;left:0;top:.95rem;font-size:.75rem;color:var(--koke)}
+    .mochimono li.rental::before{content:"◇";content:"◇" / "";color:var(--mokume-ink)}
+    .mochimono li small{display:block;font:400 .82rem/1.7 var(--font-kana);letter-spacing:.05em;color:var(--mokume-ink)}
+    .mochimono-note{margin-top:1.3rem;font-family:var(--font-kana);font-weight:400;font-size:.9rem;line-height:1.95;color:var(--sumi-2)}
+
+    /* ─── 招き ─── */
+    .invite{padding:var(--sec) var(--pad);background:var(--sumi);color:var(--kinari);text-align:center}
+    .invite h2{font-size:clamp(min(1.8rem,7.6vw),3.8vw,2.8rem);letter-spacing:.2em;line-height:1.6;margin-bottom:1.4rem}
+    .invite p{margin-bottom:2.4rem;font-size:.95rem;color:var(--shoji)}
+    .invite-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+    .invite .btn{--fill:var(--kinari);--on:var(--sumi);min-width:14.5rem}
+    .invite :focus-visible{outline-color:var(--kinari)}
+    @media(max-width:560px){.invite .btn{width:100%}}
+
+    /* ─── 足もと ─── */
+    .site-foot{display:grid;gap:1.6rem 2rem;padding:3rem var(--pad) 2rem}
+    .foot-nav ul{display:grid;grid-template-columns:repeat(2,1fr);font:400 .875rem/1 var(--font-mincho);letter-spacing:.24em;color:var(--ishi-ink)}
+    .foot-nav a{display:flex;align-items:center;transition:color .2s,translate .15s}
+    .foot-nav a:active{color:var(--koke);translate:4px 0}
+    @media(min-width:760px){
+      .site-foot{grid-template-columns:auto 1fr;align-items:center}
+      .foot-nav ul{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 2.2rem}
+      .foot-nav a:active{translate:none}
     }
-    .person{
-      display:flex;
-      flex-direction:column;
-    }
-    .person-img{
-      aspect-ratio:3/4;
-      overflow:hidden;
-      background:var(--ishi);
-      margin-bottom:1.5rem;
-    }
-    .person-img img{
-      width:100%;height:100%;object-fit:cover;
-      filter:grayscale(.6) contrast(.92) brightness(.98);
-    }
-    .person .title{
-      font-family:var(--font-mincho);
-      font-size:.78rem;
-      letter-spacing:.45em;
-      color:var(--koke);
-      margin-bottom:.7rem;
-      white-space:nowrap;
-    }
-    .person h3{
-      font-family:var(--font-mincho);
-      font-weight:400;
-      font-size:1.4rem;
-      letter-spacing:.16em;
-      line-height:1.4;
-      margin-bottom:.3rem;
-    }
-    .person .yomi{
-      font-family:var(--font-sans);
-      font-weight:300;
-      font-size:.78rem;
-      letter-spacing:.3em;
-      color:var(--mokume);
-      margin-bottom:1.2rem;
-    }
-    .person p{
-      font-size:.88rem;
-      line-height:1.95;
-      color:var(--sumi);
-      opacity:.85;
-    }
-    .person figcaption{
-      font-family:var(--font-kana);
-      font-size:.82rem;
-      letter-spacing:.08em;
-      color:var(--sumi);
-      opacity:.7;
-      margin-top:1rem;
-      line-height:1.85;
+    .copyr{grid-column:1/-1;padding-top:1.5rem;border-top:1px dashed var(--ishi);font:400 .75rem/2 var(--font-mincho);letter-spacing:.24em;color:var(--ishi-ink)}
+
+    /* ─── 入りの演出（隠すのは、script が印を付けたあとだけ） ─── */
+    .reveal{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1)}
+    .js .reveal:not(.in){opacity:0;translate:0 16px}
+    @media(min-width:1000px){
+      .reveal:nth-child(3n+2){transition-delay:.12s}
+      .reveal:nth-child(3n){transition-delay:.24s}
     }
 
-    /* ─── アクセス ─── */
-    .access{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:clamp(2rem,5vw,5rem);
-      align-items:start;
-    }
-    @media(max-width:840px){
-      .access{grid-template-columns:1fr}
-    }
-    .access-info{
-      font-family:var(--font-mincho);
-    }
-    .access-info h3{
-      font-family:var(--font-mincho);
-      font-weight:400;
-      font-size:1.5rem;
-      letter-spacing:.18em;
-      line-height:1.4;
-      margin-bottom:1.8rem;
-      padding-bottom:1rem;
-      border-bottom:var(--rule);
-    }
-    .access-info h3 small{
-      display:block;
-      font-family:var(--font-sans);
-      font-weight:300;
-      font-size:.5em;
-      letter-spacing:.4em;
-      color:var(--mokume);
-      margin-top:.6em;
-    }
-    .access-info dl{
-      display:grid;
-      grid-template-columns:auto 1fr;
-      gap:1.2rem 1.5rem;
-      font-size:.88rem;
-      letter-spacing:.1em;
-      line-height:1.9;
-    }
-    .access-info dt{
-      color:var(--mokume);
-      letter-spacing:.3em;
-      white-space:nowrap;
-      font-size:.78rem;
-      padding-top:.2em;
-    }
-    .access-info dd{
-      color:var(--sumi);
-      font-family:var(--font-sans);
-      font-weight:300;
-      font-variant-numeric:tabular-nums;
-    }
-    .mochimono{
-      background:var(--shoji);
-      padding:clamp(1.8rem,3.5vw,2.8rem);
-      border:1px solid rgba(28,26,23,.14);
-    }
-    .mochimono h3{
-      font-family:var(--font-mincho);
-      font-weight:400;
-      font-size:1.3rem;
-      letter-spacing:.18em;
-      margin-bottom:1.5rem;
-    }
-    .mochimono h3 small{
-      display:block;
-      font-family:var(--font-sans);
-      font-weight:300;
-      font-size:.5em;
-      letter-spacing:.4em;
-      color:var(--mokume);
-      margin-top:.6em;
-    }
-    .mochimono ul{
-      list-style:none;
-      display:grid;
-      grid-template-columns:1fr;
-      gap:.6rem;
-    }
-    .mochimono li{
-      font-size:.88rem;
-      padding:.6rem 0 .6rem 1.6rem;
-      border-bottom:1px dashed var(--ishi);
-      position:relative;
-      line-height:1.7;
-    }
-    .mochimono li::before{
-      content:"◯";
-      position:absolute;
-      left:0;
-      top:.6rem;
-      font-size:.7rem;
-      color:var(--koke);
-    }
-    .mochimono li.rental::before{content:"◇";color:var(--mokume)}
-    .mochimono li small{
-      display:block;
-      font-family:var(--font-kana);
-      font-size:.78em;
-      letter-spacing:.05em;
-      color:var(--mokume);
-      margin-top:.2em;
-    }
-    .mochimono-note{
-      font-family:var(--font-kana);
-      font-size:.82rem;
-      line-height:1.95;
-      color:var(--sumi);
-      opacity:.7;
-      margin-top:1.5rem;
-      padding-top:1.5rem;
-      border-top:1px solid var(--ishi);
-    }
-
-    /* ─── 招きCTA ─── */
-    .invite{
-      padding:clamp(4rem,7vw,6rem) clamp(1.2rem,4vw,3rem);
-      background:var(--sumi);
-      color:var(--kinari);
-      text-align:center;
-    }
-    .invite h2{
-      font-family:var(--font-mincho);
-      font-weight:300;
-      font-size:clamp(1.8rem,3.8vw,2.8rem);
-      letter-spacing:.22em;
-      line-height:1.6;
-      margin-bottom:1.5rem;
-    }
-    .invite p{
-      max-width:32em;
-      margin:0 auto 2.5rem;
-      font-size:.95rem;
-      line-height:2.1;
-      color:var(--shoji);
-      opacity:.85;
-    }
-    .invite-actions{
-      display:flex;
-      gap:1.5rem;
-      justify-content:center;
-      flex-wrap:wrap;
-    }
-    .invite a{
-      font-family:var(--font-mincho);
-      font-weight:400;
-      font-size:.88rem;
-      letter-spacing:.45em;
-      padding:1.2rem 2.5rem;
-      border:1px solid var(--kinari);
-      color:var(--kinari);
-      display:inline-block;
-      transition:all .5s ease;
-      white-space:nowrap;
-    }
-    .invite a:hover{
-      background:var(--kinari);
-      color:var(--sumi);
-    }
-    .invite a.primary{
-      background:var(--koke);
-      border-color:var(--koke);
-    }
-    .invite a.primary:hover{
-      background:var(--kinari);
-      color:var(--sumi);
-      border-color:var(--kinari);
-    }
-
-    /* ─── フッター ─── */
-    footer{
-      padding:clamp(3rem,5vw,4rem) clamp(1.2rem,4vw,3rem) 2rem;
-      border-top:var(--rule);
-      display:grid;
-      grid-template-columns:1fr;
-      gap:2rem;
-      background:var(--kinari);
-    }
-    @media(min-width:780px){
-      footer{grid-template-columns:1fr auto;align-items:end}
-    }
-    footer .brand{font-size:1.15rem}
-    footer .links{
-      display:flex;flex-wrap:wrap;
-      gap:1rem 2.5rem;
-      font-family:var(--font-mincho);font-size:.78rem;letter-spacing:.32em;color:var(--ishi);
-      list-style:none;
-    }
-    footer .copyr{
-      grid-column:1/-1;
-      font-family:var(--font-mincho);
-      font-size:.7rem;
-      letter-spacing:.45em;
-      color:var(--ishi);
-      padding-top:1.5rem;
-      border-top:1px dashed rgba(28,26,23,.14);
-    }
-
-    /* アニメーション (湯気以外) */
-    @keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-    .reveal{animation:fadeup 1.2s cubic-bezier(.2,.7,.2,1) both}
-    .delay-1{animation-delay:.15s}
-    .delay-2{animation-delay:.3s}
-    .delay-3{animation-delay:.45s}
-    .delay-4{animation-delay:.6s}
-
-    @media (prefers-reduced-motion: reduce){
-      *,*::before,*::after{
-        animation-duration:0!important;
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after,::backdrop{
+        animation-duration:.01ms!important;
+        animation-delay:0s!important;
         animation-iteration-count:1!important;
-        transition-duration:0!important;
+        transition-duration:.01ms!important;
+        transition-delay:0s!important;
       }
       .yuge{animation:none;opacity:.7}
     }
   </style>
 </head>
-<body>
+<body id="top">
 
-<header>
-  <a class="brand" href="#" aria-label="蒼 AOI WELLNESS HOUSE">
-    蒼
-    <small>AOI WELLNESS HOUSE</small>
-  </a>
-  <nav aria-label="メインナビゲーション">
-    <ul>
-      <li><a href="#shisetsu">施設</a></li>
-      <li><a href="#flow">ととのう</a></li>
-      <li><a href="#classes">クラス</a></li>
-      <li><a href="#pricing">料金</a></li>
-      <li><a href="#staff">案内人</a></li>
-      <li><a href="#access">案内</a></li>
+<a class="skip" href="#main">本文へ</a>
+
+<header class="site-head">
+  <a class="brand" href="#top" aria-label="蒼 AOI WELLNESS HOUSE">蒼<small>AOI WELLNESS HOUSE</small></a>
+  <nav class="site-nav" aria-label="ページ内">
+    <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <span>メニュー</span>
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 9h20"/><path d="M3 17h20"/></svg>
+    </button>
+    <ul id="site-menu" popover="auto">
+      <li style="--i:0"><a href="#shisetsu">施設</a></li>
+      <li style="--i:1"><a href="#flow">ととのう</a></li>
+      <li style="--i:2"><a href="#classes">クラス</a></li>
+      <li style="--i:3"><a href="#pricing">料金</a></li>
+      <li style="--i:4"><a href="#staff">案内人</a></li>
+      <li style="--i:5"><a href="#access">案内</a></li>
     </ul>
   </nav>
 </header>
 
-<main>
+<main id="main">
 
   <!-- ─── HERO ─── -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-image" aria-hidden="true">
-      <img src="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=1600&q=82" alt="" loading="eager" />
+      <img src="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&q=50&w=800" srcset="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&q=50&w=480 480w, https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&q=50&w=800 800w, https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&q=50&w=1200 1200w" sizes="(max-width:840px) 100vw, 60vw" alt="" fetchpriority="high" />
     </div>
     <div class="yuge" aria-hidden="true"></div>
 
     <div class="hero-tate">
       <span class="kanji">ととのう</span>
-      <span class="sub">TOTONOU ── BREATHE</span>
+      <span class="sub">TOTONOU ―― BREATHE</span>
     </div>
 
     <div class="hero-body">
-      <span class="eyebrow">AOI ── 蒼 WELLNESS HOUSE</span>
-      <h1 id="hero-title">
-        鍛えるのではなく、<br>
-        <span class="nowrap">整える</span>時間を。
-      </h1>
-      <p class="lead">
-        サウナ、水風呂、外気浴。ピラティス、瞑想、深い呼吸。<br>
-        都市の喧騒から少しだけ離れ、自律神経を取り戻す retreat。<br>
-        蒼は、結果を急がず、自分の呼吸を聴くためのウェルネスハウスです。
-      </p>
+      <span class="eyebrow">AOI ―― 蒼 WELLNESS HOUSE</span>
+      <h1 id="hero-title">鍛えるのではなく、<br><span class="nowrap">整える</span>時間を。</h1>
+      <p class="lead">サウナ、水風呂、外気浴。ピラティス、瞑想、深い<wbr>呼吸。<br>都市の<wbr>喧騒から<wbr>少しだけ<wbr>離れ、自律神経の<wbr>調子を<wbr>取り戻す<wbr>リトリート。<br>蒼は、結果を<wbr>急がず、自分の<wbr>呼吸を<wbr>聴くための<wbr>ウェルネスハウスです。</p>
       <div class="hero-meta">
-        <span>所在<b>東京 ・ 神楽坂</b></span>
-        <span>開業<b>令和六年 春</b></span>
-        <span>定員<b class="num">一日 三十名</b></span>
+        <span>所在<b>東京・神楽坂</b></span>
+        <span>開業<b>令和六年春</b></span>
+        <span>定員<b>一日三十名</b></span>
       </div>
     </div>
   </section>
@@ -1036,89 +613,86 @@
   <section id="shisetsu" aria-labelledby="shisetsu-title">
     <div class="section-head">
       <div class="ord">壹</div>
-      <h2 id="shisetsu-title">
-        五つの間（ま）
-        <small>FIVE ROOMS — FACILITIES</small>
-      </h2>
+      <h2 id="shisetsu-title">五つの間（ま）<small>FIVE ROOMS — FACILITIES</small></h2>
     </div>
     <div class="section-body">
       <div class="shisetsu-grid">
 
         <article class="shitsu reveal">
           <div class="shitsu-img">
-            <img src="https://images.unsplash.com/photo-1611042553365-9b101441c135?auto=format&fit=crop&w=900&q=80" alt="木で組まれたサウナ室の暗がりとストーブ" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1712659604528-b179a3634560?auto=format&fit=crop&ar=4:3&q=72&w=800" srcset="https://images.unsplash.com/photo-1712659604528-b179a3634560?auto=format&fit=crop&ar=4:3&q=72&w=480 480w, https://images.unsplash.com/photo-1712659604528-b179a3634560?auto=format&fit=crop&ar=4:3&q=72&w=800 800w, https://images.unsplash.com/photo-1712659604528-b179a3634560?auto=format&fit=crop&ar=4:3&q=72&w=1200 1200w" sizes="(min-width:1000px) 31vw, (min-width:660px) 46vw, 90vw" alt="木で組まれた暗がりのサウナ室。二段のベンチと、石を積んだ丸いストーブ" loading="lazy" decoding="async" />
           </div>
           <div class="shitsu-cap">
             <p class="no">第一の間</p>
             <h3>サウナ室<small>SAUNA ROOM</small></h3>
-            <p>あすなろ材で組んだ二段ベンチ。薪の薫りを残すストーブ。室温は穏やかな八十度、湿度は重めに調えています。</p>
+            <p>あすなろ材で<wbr>組んだ<wbr>二段ベンチ。薪の<wbr>薫りを<wbr>残す<wbr>ストーブ。室温は<wbr>穏やかな<wbr>八十度、湿度は<wbr>重めに<wbr>調えています。</p>
             <dl>
-              <dt>温度</dt><dd class="num">80℃ 前後</dd>
-              <dt>定員</dt><dd class="num">八名</dd>
+              <dt>温度</dt><dd class="num">80℃前後</dd>
+              <dt>定員</dt><dd>八名</dd>
               <dt>備考</dt><dd>セルフロウリュ可</dd>
             </dl>
           </div>
         </article>
 
-        <article class="shitsu reveal delay-1">
+        <article class="shitsu reveal">
           <div class="shitsu-img">
-            <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=900&q=80" alt="石でしつらえた水風呂の水面" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1512138664757-360e0aad5132?auto=format&fit=crop&ar=4:3&q=72&w=800" srcset="https://images.unsplash.com/photo-1512138664757-360e0aad5132?auto=format&fit=crop&ar=4:3&q=72&w=480 480w, https://images.unsplash.com/photo-1512138664757-360e0aad5132?auto=format&fit=crop&ar=4:3&q=72&w=800 800w, https://images.unsplash.com/photo-1512138664757-360e0aad5132?auto=format&fit=crop&ar=4:3&q=72&w=1200 1200w" sizes="(min-width:1000px) 31vw, (min-width:660px) 46vw, 90vw" alt="静かな水面に、輪になって広がる波紋" loading="lazy" decoding="async" />
           </div>
           <div class="shitsu-cap">
             <p class="no">第二の間</p>
             <h3>水風呂<small>MIZUBURO</small></h3>
-            <p>地下水を引いた、四角い石組みの水風呂。羽衣を壊さぬよう、注水はゆるやかに。十六度の柔らかな冷たさ。</p>
+            <p>地下水を<wbr>引いた、四角い<wbr>石組みの<wbr>水風呂。羽衣を<wbr>壊さぬよう、注水は<wbr>ゆるやかに。十六度の<wbr>柔らかな<wbr>冷たさ。</p>
             <dl>
-              <dt>水温</dt><dd class="num">16℃ 前後</dd>
-              <dt>深さ</dt><dd class="num">110 cm</dd>
+              <dt>水温</dt><dd class="num">16℃前後</dd>
+              <dt>深さ</dt><dd class="num">110cm</dd>
               <dt>備考</dt><dd>地下水掛け流し</dd>
             </dl>
           </div>
         </article>
 
-        <article class="shitsu reveal delay-2">
+        <article class="shitsu reveal">
           <div class="shitsu-img">
-            <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=900&q=80" alt="木のデッキとリクライニングチェアの外気浴スペース" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1565180885047-9db62dfdc0bf?auto=format&fit=crop&ar=4:3&q=72&w=800" srcset="https://images.unsplash.com/photo-1565180885047-9db62dfdc0bf?auto=format&fit=crop&ar=4:3&q=72&w=480 480w, https://images.unsplash.com/photo-1565180885047-9db62dfdc0bf?auto=format&fit=crop&ar=4:3&q=72&w=800 800w, https://images.unsplash.com/photo-1565180885047-9db62dfdc0bf?auto=format&fit=crop&ar=4:3&q=72&w=1200 1200w" sizes="(min-width:1000px) 31vw, (min-width:660px) 46vw, 90vw" alt="白くかすむ木立を望む木のデッキに、寝椅子が二脚" loading="lazy" decoding="async" />
           </div>
           <div class="shitsu-cap">
             <p class="no">第三の間</p>
-            <h3>外気浴<span class="nowrap">ととのいスペース</span><small>GAIKIYOKU</small></h3>
-            <p>屋上の木のデッキ。リクライニングが八脚と、寝そべるベンチ。風と木漏れ日が、ととのう時間を仕上げます。</p>
+            <h3><span class="ph">外気浴</span><span class="ph">ととのいスペース</span><small>GAIKIYOKU</small></h3>
+            <p>屋上の<wbr>木の<wbr>デッキ。リクライニングが<wbr>八脚と、寝そべる<wbr>ベンチ。風と<wbr>木漏れ日が、ととのう<wbr>時間を<wbr>仕上げます。</p>
             <dl>
               <dt>場所</dt><dd>屋上テラス</dd>
-              <dt>席数</dt><dd class="num">十二席</dd>
+              <dt>席数</dt><dd>十二席</dd>
               <dt>備考</dt><dd>ブランケット貸出</dd>
             </dl>
           </div>
         </article>
 
-        <article class="shitsu reveal delay-3">
+        <article class="shitsu reveal">
           <div class="shitsu-img">
-            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80" alt="無垢板の床と障子の柔らかな光が満ちるピラティススタジオ" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1717500252709-05a73fc4f1da?auto=format&fit=crop&ar=4:3&q=72&w=800" srcset="https://images.unsplash.com/photo-1717500252709-05a73fc4f1da?auto=format&fit=crop&ar=4:3&q=72&w=480 480w, https://images.unsplash.com/photo-1717500252709-05a73fc4f1da?auto=format&fit=crop&ar=4:3&q=72&w=800 800w, https://images.unsplash.com/photo-1717500252709-05a73fc4f1da?auto=format&fit=crop&ar=4:3&q=72&w=1200 1200w" sizes="(min-width:660px) 46vw, 90vw" alt="木枠のリフォーマーが並ぶ、白く明るいピラティススタジオ" loading="lazy" decoding="async" />
           </div>
           <div class="shitsu-cap">
             <p class="no">第四の間</p>
             <h3>ピラティススタジオ<small>PILATES STUDIO</small></h3>
-            <p>檜の床、障子越しの自然光。リフォーマー六台、マットエリア八名分。少人数で、深く呼吸する時間です。</p>
+            <p>檜の<wbr>床、障子越しの<wbr>自然光。リフォーマー六台、マットエリア<wbr>八名分。少人数で、深く<wbr>呼吸する<wbr>時間です。</p>
             <dl>
-              <dt>広さ</dt><dd class="num">42 ㎡</dd>
-              <dt>機材</dt><dd>リフォーマー 6 台</dd>
-              <dt>備考</dt><dd>1 クラス 上限 8 名</dd>
+              <dt>広さ</dt><dd class="num">42㎡</dd>
+              <dt>機材</dt><dd class="num">リフォーマー6台</dd>
+              <dt>備考</dt><dd class="num">リフォーマー6名・マット8名</dd>
             </dl>
           </div>
         </article>
 
-        <article class="shitsu reveal delay-4">
+        <article class="shitsu reveal">
           <div class="shitsu-img">
-            <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=900&q=80" alt="畳と座布団、香炉のしつらえの瞑想室" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1745813083408-efae3cd6c0f3?auto=format&fit=crop&ar=4:3&q=72&w=800" srcset="https://images.unsplash.com/photo-1745813083408-efae3cd6c0f3?auto=format&fit=crop&ar=4:3&q=72&w=480 480w, https://images.unsplash.com/photo-1745813083408-efae3cd6c0f3?auto=format&fit=crop&ar=4:3&q=72&w=800 800w, https://images.unsplash.com/photo-1745813083408-efae3cd6c0f3?auto=format&fit=crop&ar=4:3&q=72&w=1200 1200w" sizes="(min-width:1000px) 46vw, 94vw" alt="畳の上に、細く差し込む光" loading="lazy" decoding="async" />
           </div>
           <div class="shitsu-cap">
             <p class="no">第五の間</p>
             <h3>瞑想室<small>MEDITATION ROOM</small></h3>
-            <p>畳敷きの小間。香を一炷、ろうそく一灯。呼吸案内人の声で、十五分の止観（しかん）に身を委ねます。</p>
+            <p>畳敷きの<wbr>小間。香を<wbr>一炷、ろうそく<wbr>一灯。呼吸案内人の<wbr>声で、十五分の<wbr><span class="nowrap">止観（しかん）に</span><wbr>身を<wbr>委ねます。</p>
             <dl>
               <dt>広さ</dt><dd>八畳</dd>
-              <dt>定員</dt><dd class="num">六名</dd>
+              <dt>定員</dt><dd>六名</dd>
               <dt>備考</dt><dd>椅子座も可</dd>
             </dl>
           </div>
@@ -1132,88 +706,60 @@
   <section id="flow" aria-labelledby="flow-title">
     <div class="section-head">
       <div class="ord">貳</div>
-      <h2 id="flow-title">
-        ととのうまでの順序
-        <small>FIVE STEPS TO TOTONOU</small>
-      </h2>
+      <h2 id="flow-title"><span class="ph">ととのうまでの</span><span class="ph">順序</span><small>FIVE STEPS TO TOTONOU</small></h2>
     </div>
     <div class="section-body">
-      <p class="flow-intro">
-        急がず、無理せず。<br>
-        身体が「いま、外気浴へ」と告げる感覚を、<br>
-        ひとつずつ確かめながら過ごしてください。
-      </p>
+      <p class="flow-intro">急がず、無理せず。<br><span class="nowrap">身体が「いま、外気浴へ」と</span><wbr>告げる感覚を、<br>ひとつずつ確かめながら<wbr>過ごしてください。</p>
       <ol class="flow" role="list">
 
         <li class="step">
-          <span class="num">一</span>
+          <span class="no">一</span>
           <div class="circle" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M3 14 Q6 11 9 14 T15 14 T21 14" />
-              <path d="M3 18 Q6 15 9 18 T15 18 T21 18" />
-              <path d="M3 10 Q6 7 9 10 T15 10 T21 10" />
-            </svg>
+            <svg viewBox="0 0 24 24"><path d="M3 14 Q6 11 9 14 T15 14 T21 14"/><path d="M3 18 Q6 15 9 18 T15 18 T21 18"/><path d="M3 10 Q6 7 9 10 T15 10 T21 10"/></svg>
           </div>
           <h3>入浴</h3>
-          <span class="mins">5 〜 10 分</span>
-          <p>はじめに身体を温める。湯で巡りを起こし、汗腺をひらく。</p>
+          <span class="mins num">5〜10分</span>
+          <p>はじめに身体を温める。<br>湯で巡りを起こし、<br>汗腺をひらく。</p>
         </li>
 
         <li class="step">
-          <span class="num">二</span>
+          <span class="no">二</span>
           <div class="circle" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M6 4 L6 14" />
-              <path d="M12 4 L12 14" />
-              <path d="M18 4 L18 14" />
-              <path d="M3 14 L21 14 L19 20 L5 20 Z" />
-            </svg>
+            <svg viewBox="0 0 24 24"><path d="M6 4 L6 14"/><path d="M12 4 L12 14"/><path d="M18 4 L18 14"/><path d="M3 14 L21 14 L19 20 L5 20 Z"/></svg>
           </div>
           <h3>サウナ</h3>
-          <span class="mins">8 〜 12 分</span>
-          <p>深く息を吸い、長く吐く。額に汗が伝うのを、ただ眺める。</p>
+          <span class="mins num">8〜12分</span>
+          <p>深く息を吸い、長く吐く。<br>額に汗が伝うのを、<br>ただ眺める。</p>
         </li>
 
         <li class="step">
-          <span class="num">三</span>
+          <span class="no">三</span>
           <div class="circle" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M4 16 Q8 12 12 16 T20 16" />
-              <path d="M4 12 Q8 8 12 12 T20 12" />
-              <path d="M4 20 Q8 18 12 20 T20 20" />
-            </svg>
+            <svg viewBox="0 0 24 24"><path d="M4 16 Q8 12 12 16 T20 16"/><path d="M4 12 Q8 8 12 12 T20 12"/><path d="M4 20 Q8 18 12 20 T20 20"/></svg>
           </div>
           <h3>水風呂</h3>
-          <span class="mins">1 〜 2 分</span>
-          <p>羽衣をまとう。胸まで沈め、息を整え、皮膚の表面を信じる。</p>
+          <span class="mins num">1〜2分</span>
+          <p>羽衣をまとう。<br>胸まで沈め、息を整え、<br>皮膚の表面を信じる。</p>
         </li>
 
         <li class="step">
-          <span class="num">四</span>
+          <span class="no">四</span>
           <div class="circle" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <circle cx="12" cy="8" r="3" />
-              <path d="M5 20 Q12 14 19 20" />
-              <path d="M2 14 L4 14" />
-              <path d="M20 14 L22 14" />
-            </svg>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20 Q12 14 19 20"/><path d="M2 14 L4 14"/><path d="M20 14 L22 14"/></svg>
           </div>
           <h3>外気浴</h3>
-          <span class="mins">10 〜 15 分</span>
-          <p>椅子に体を預ける。風が、肌の上を通る。それだけを聴く。</p>
+          <span class="mins num">10〜15分</span>
+          <p>椅子に体を預ける。<br>風が、肌の上を通る。<br>それだけを聴く。</p>
         </li>
 
         <li class="step rest">
-          <span class="num">五</span>
+          <span class="no">五</span>
           <div class="circle" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M8 4 Q15 6 16 12 Q15 18 8 20" />
-              <path d="M8 4 L8 20" />
-            </svg>
+            <svg viewBox="0 0 24 24"><path d="M8 4 Q15 6 16 12 Q15 18 8 20"/><path d="M8 4 L8 20"/></svg>
           </div>
           <h3>休</h3>
           <span class="mins">自由</span>
-          <p>白湯を一杯。畳に横たわるも、本を開くも、お任せします。</p>
+          <p>白湯を一杯。<br>畳に横たわるも、<br>本を開くも、お任せします。</p>
         </li>
 
       </ol>
@@ -1224,72 +770,66 @@
   <section id="classes" aria-labelledby="classes-title">
     <div class="section-head">
       <div class="ord">參</div>
-      <h2 id="classes-title">
-        週間クラス
-        <small>WEEKLY CLASSES</small>
-      </h2>
+      <h2 id="classes-title">週間クラス<small>WEEKLY CLASSES</small></h2>
     </div>
     <div class="section-body">
       <div class="classes-wrap">
         <table class="schedule" aria-label="週間クラス表">
           <thead>
             <tr>
-              <th>時刻</th>
-              <th>クラス</th>
-              <th>曜日</th>
-              <th>案内</th>
+              <th scope="col">時刻</th>
+              <th scope="col">クラス</th>
+              <th scope="col">曜日</th>
+              <th scope="col">案内</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="time num">07:00 — 07:45</td>
               <td class="class-name">朝のピラティス<small>Morning Mat Pilates</small></td>
-              <td class="day">月 ・ 水 ・ 金</td>
-              <td class="guide">三浦 詠</td>
+              <td class="day">火・水・金</td>
+              <td class="guide">三浦　詠</td>
             </tr>
             <tr>
               <td class="time num">10:00 — 10:50</td>
               <td class="class-name">リフォーマー基礎<small>Reformer Basic</small></td>
-              <td class="day">火 ・ 木</td>
-              <td class="guide">藤代 美月</td>
+              <td class="day">火・木</td>
+              <td class="guide">三浦　詠</td>
             </tr>
             <tr>
               <td class="time num">11:30 — 12:15</td>
               <td class="class-name">陰ヨガ<small>Yin Yoga</small></td>
-              <td class="day">水 ・ 土</td>
-              <td class="guide">三浦 詠</td>
+              <td class="day">水・土</td>
+              <td class="guide">藤代　美月</td>
             </tr>
             <tr>
               <td class="time num">12:30 — 13:00</td>
               <td class="class-name">呼吸法と止観<small>Breath &amp; Stillness</small></td>
-              <td class="day">月 〜 金</td>
-              <td class="guide">渡会 静也</td>
+              <td class="day">火〜土</td>
+              <td class="guide">渡会　静也</td>
             </tr>
             <tr>
               <td class="time num">18:00 — 18:30</td>
               <td class="class-name">夕の瞑想<small>Evening Meditation</small></td>
-              <td class="day">火 ・ 木 ・ 土</td>
-              <td class="guide">渡会 静也</td>
+              <td class="day">火・木・土</td>
+              <td class="guide">渡会　静也</td>
             </tr>
             <tr>
               <td class="time num">19:00 — 19:45</td>
               <td class="class-name">軽い有酸素<small>Slow Aerobic Flow</small></td>
-              <td class="day">月 ・ 木</td>
-              <td class="guide">藤代 美月</td>
+              <td class="day">水・木</td>
+              <td class="guide">藤代　美月</td>
             </tr>
             <tr>
               <td class="time num">20:00 — 20:45</td>
               <td class="class-name">夜のピラティス<small>Restorative Pilates</small></td>
-              <td class="day">火 ・ 金</td>
-              <td class="guide">三浦 詠</td>
+              <td class="day">火・金</td>
+              <td class="guide">三浦　詠</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="classes-note">
-        ※ クラスは先着順・各回 定員制。ご予約はお電話または予約ページにて承ります。<br>
-        ※ サウナ・水風呂のご利用はクラスの前後どちらでも可能です。
-      </p>
+      <p class="classes-note">※ クラスは<wbr>先着順・各回定員制。ご予約は<wbr>お電話<wbr>または<wbr>予約ページにて<wbr>承ります。<br>※ サウナ・水風呂の<wbr>ご利用は<wbr>クラスの<wbr>前後<wbr>どちらでも<wbr>可能です。</p>
     </div>
   </section>
 
@@ -1297,10 +837,7 @@
   <section id="pricing" aria-labelledby="pricing-title">
     <div class="section-head">
       <div class="ord">肆</div>
-      <h2 id="pricing-title">
-        ご利用案内
-        <small>PRICING — THREE WAYS</small>
-      </h2>
+      <h2 id="pricing-title">ご利用案内<small>PRICING — THREE WAYS</small></h2>
     </div>
     <div class="section-body">
       <div class="pricing">
@@ -1310,12 +847,12 @@
           <h3>ドロップイン<small>SINGLE VISIT</small></h3>
           <p class="price"><span class="yen">¥</span><span class="num">4,800</span><span class="unit">/ 一回</span></p>
           <ul>
-            <li>サウナ・水風呂・外気浴 すべて利用可</li>
-            <li>クラスは別途 受講料 ¥2,200</li>
-            <li>滞在時間 三時間まで</li>
+            <li>サウナ・水風呂・外気浴<wbr>すべて利用可</li>
+            <li>クラスは別途受講料 ¥2,200</li>
+            <li>滞在時間は三時間まで</li>
             <li>タオル・館内着の貸出を含む</li>
           </ul>
-          <a href="#invite" class="cta">ご予約</a>
+          <a href="#invite" class="btn">ご予約</a>
         </article>
 
         <article class="plan featured">
@@ -1323,12 +860,12 @@
           <h3>月会員<small>MONTHLY MEMBER</small></h3>
           <p class="price"><span class="yen">¥</span><span class="num">22,000</span><span class="unit">/ 月</span></p>
           <ul>
-            <li>サウナ・水風呂・外気浴 無制限</li>
-            <li>クラス 月 八回まで受講可</li>
-            <li>会員割引（同伴一名様 半額）</li>
+            <li>サウナ・水風呂・外気浴は無制限</li>
+            <li>クラスは月八回まで受講可</li>
+            <li>会員割引（同伴一名様は半額）</li>
             <li>専用ロッカーの常設</li>
           </ul>
-          <a href="#invite" class="cta">ご予約</a>
+          <a href="#invite" class="btn primary">ご予約</a>
         </article>
 
         <article class="plan">
@@ -1336,12 +873,12 @@
           <h3>個室会員<small>PRIVATE MEMBER</small></h3>
           <p class="price"><span class="yen">¥</span><span class="num">66,000</span><span class="unit">/ 月</span></p>
           <ul>
-            <li>個室サウナ・専用水風呂 月 六回</li>
-            <li>クラス 受講無制限</li>
-            <li>整え手・呼吸案内人による個別指導</li>
+            <li>個室サウナ・専用水風呂は月六回</li>
+            <li>クラスは受講無制限</li>
+            <li>整え手・呼吸案内人による<wbr>個別指導</li>
             <li>入会金免除・先行予約権</li>
           </ul>
-          <a href="#invite" class="cta">見学のご案内</a>
+          <a href="#invite" class="btn">見学のご案内</a>
         </article>
 
       </div>
@@ -1350,65 +887,54 @@
 
   <!-- ─── 哲学 ─── -->
   <section class="tetsugaku" aria-labelledby="tetsugaku-title">
-    <blockquote id="tetsugaku-title">
-      整えるとは、<br>
-      足すことではなく、<br>
-      引いていく時間である。
-    </blockquote>
+    <blockquote id="tetsugaku-title">整えるとは、<br>足すことではなく、<br>引いていく時間である。</blockquote>
     <div class="tetsugaku-body">
-      <p>
-        蒼は、結果や数値を競う場所ではありません。重さや回数を追わず、深く吸い、長く吐く。日々の緊張を、湯と水と風に少しずつ預けていく場所です。
-      </p>
-      <p>
-        身体は、本当はもう知っています。「いま温まりたい」「いま冷やしたい」「いま、ただ風に当たりたい」。その小さな声を聴き返す稽古を、私たちは「整える」と呼んでいます。
-      </p>
+      <p>蒼は、結果や<wbr>数値を<wbr>競う<wbr>場所ではありません。重さや<wbr>回数を<wbr>追わず、深く吸い、長く吐く。日々の<wbr>緊張を、湯と水と風に<wbr>少しずつ<wbr>預けていく<wbr>場所です。</p>
+      <p>身体は、本当は<wbr>もう<wbr>知っています。「いま温まりたい」「いま冷やしたい」<span class="nowrap">「いま、ただ風に当たりたい」。</span>その<wbr>小さな<wbr>声を<wbr>聴き返す<wbr>稽古を、私たちは<wbr><span class="nowrap">「整える」と呼んでいます。</span></p>
     </div>
-    <cite>蒼 主宰 ・ 渡会 静也</cite>
+    <cite>蒼　主宰　渡会静也</cite>
   </section>
 
   <!-- ─── スタッフ ─── -->
   <section id="staff" aria-labelledby="staff-title">
     <div class="section-head">
       <div class="ord">伍</div>
-      <h2 id="staff-title">
-        案内する人
-        <small>OUR GUIDES</small>
-      </h2>
+      <h2 id="staff-title">案内する人<small>OUR GUIDES</small></h2>
     </div>
     <div class="section-body">
       <div class="staff">
 
         <figure class="person reveal">
           <div class="person-img">
-            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=82" alt="ピラティス整え手 三浦 詠" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&ar=3:4&q=72&w=800" srcset="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&ar=3:4&q=72&w=480 480w, https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&ar=3:4&q=72&w=800 800w, https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&ar=3:4&q=72&w=1200 1200w" sizes="(min-width:660px) 30vw, 90vw" alt="板の間のマットに座り、ゆっくりと上体をひねる三浦詠" loading="lazy" decoding="async" />
           </div>
           <span class="title">整え手</span>
-          <h3>三浦 詠</h3>
+          <h3>三浦　詠</h3>
           <p class="yomi">MIURA EI</p>
-          <p>ピラティスインストラクター。BASI Pilates 修了。リフォーマーを用いた骨格の調整と、デスクワーカーの肩・腰の整えを得意とする。「無理に伸ばさない」を信条に。</p>
-          <figcaption>担当 ── 朝のピラティス、リフォーマー基礎、夜のピラティス</figcaption>
+          <p>ピラティス<wbr>インストラクター。指導者養成課程を<wbr>修了。リフォーマーを<wbr>用いた<wbr>骨格の<wbr>調整と、デスクワーカーの<wbr>肩・腰の<wbr>整えを<wbr>得意とする。「無理に<wbr><span class="nowrap">伸ばさない」を</span><wbr>信条に。</p>
+          <figcaption>担当 ―― 朝のピラティス、<wbr>リフォーマー基礎、<wbr>夜のピラティス</figcaption>
         </figure>
 
-        <figure class="person reveal delay-1">
+        <figure class="person reveal">
           <div class="person-img">
-            <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=800&q=82" alt="呼吸案内人 渡会 静也" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1646737874587-1312de2323f0?auto=format&fit=crop&ar=3:4&q=72&w=800" srcset="https://images.unsplash.com/photo-1646737874587-1312de2323f0?auto=format&fit=crop&ar=3:4&q=72&w=480 480w, https://images.unsplash.com/photo-1646737874587-1312de2323f0?auto=format&fit=crop&ar=3:4&q=72&w=800 800w, https://images.unsplash.com/photo-1646737874587-1312de2323f0?auto=format&fit=crop&ar=3:4&q=72&w=1200 1200w" sizes="(min-width:660px) 30vw, 90vw" alt="雲の切れ間の光を前に、坐禅を組む渡会静也" loading="lazy" decoding="async" />
           </div>
           <span class="title">呼吸案内人</span>
-          <h3>渡会 静也</h3>
+          <h3>渡会　静也</h3>
           <p class="yomi">WATARAI SHIZUYA</p>
-          <p>蒼の主宰。京都の禅寺で参禅、その後マインドフルネスを学ぶ。サウナ・呼吸・瞑想を一本の線で結ぶプログラムを設計。低く穏やかな声が、深い止観を導きます。</p>
-          <figcaption>担当 ── 呼吸法と止観、夕の瞑想、ロウリュ</figcaption>
+          <p>蒼の<wbr>主宰。京都の<wbr>禅寺で<wbr>参禅、その後<wbr>マインドフルネスを<wbr>学ぶ。サウナ・呼吸・瞑想を<wbr>一本の<wbr>線で<wbr>結ぶ<wbr>プログラムを<wbr>設計。低く<wbr>穏やかな<wbr>声が、深い<wbr>止観を<wbr>導きます。</p>
+          <figcaption>担当 ―― 呼吸法と止観、<wbr>夕の瞑想、<wbr>ロウリュ</figcaption>
         </figure>
 
-        <figure class="person reveal delay-2">
+        <figure class="person reveal">
           <div class="person-img">
-            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=82" alt="ヨガ整え手 藤代 美月" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1767611132156-1f47af948d4c?auto=format&fit=crop&ar=3:4&q=72&w=800" srcset="https://images.unsplash.com/photo-1767611132156-1f47af948d4c?auto=format&fit=crop&ar=3:4&q=72&w=480 480w, https://images.unsplash.com/photo-1767611132156-1f47af948d4c?auto=format&fit=crop&ar=3:4&q=72&w=800 800w, https://images.unsplash.com/photo-1767611132156-1f47af948d4c?auto=format&fit=crop&ar=3:4&q=72&w=1200 1200w" sizes="(min-width:660px) 30vw, 90vw" alt="マットの上で足首に手を添え、息を整える藤代美月" loading="lazy" decoding="async" />
           </div>
           <span class="title">整え手</span>
-          <h3>藤代 美月</h3>
+          <h3>藤代　美月</h3>
           <p class="yomi">FUJISHIRO MITSUKI</p>
-          <p>ヨガ指導歴 十二年。陰ヨガとリストラティブを軸に、自律神経を緩める時間を設計する。経絡の手当てにも通じ、月に一度の個別整体も担当しています。</p>
-          <figcaption>担当 ── 陰ヨガ、軽い有酸素、個別整体</figcaption>
+          <p>ヨガ指導歴<wbr>十二年。陰ヨガと<wbr>リストラティブを<wbr>軸に、自律神経を<wbr>緩める<wbr>時間を<wbr>設計する。経絡の<wbr>手当てにも<wbr>通じ、月に<wbr>一度の<wbr>個別整体も<wbr>担当しています。</p>
+          <figcaption>担当 ―― 陰ヨガ、<wbr>軽い有酸素、<wbr>個別整体</figcaption>
         </figure>
 
       </div>
@@ -1419,48 +945,33 @@
   <section id="access" aria-labelledby="access-title">
     <div class="section-head">
       <div class="ord">陸</div>
-      <h2 id="access-title">
-        ご案内
-        <small>ACCESS &amp; PRACTICAL</small>
-      </h2>
+      <h2 id="access-title">ご案内<small>ACCESS &amp; PRACTICAL</small></h2>
     </div>
     <div class="section-body">
       <div class="access">
 
         <div class="access-info">
-          <h3>営業 ・ 所在<small>HOURS &amp; LOCATION</small></h3>
+          <h3>営業・所在<small>HOURS &amp; LOCATION</small></h3>
           <dl>
-            <dt>所在</dt><dd>東京都新宿区神楽坂 ◯ ─ 三 ─ 七<br>蒼ハウス 地下一階 ・ 屋上</dd>
-            <dt>最寄</dt><dd>東京メトロ 神楽坂駅 ・ 徒歩 三分</dd>
-            <dt>営業</dt><dd>火 〜 金 ・ <span class="num">07:00 — 22:00</span><br>土 ・ 日 ・ <span class="num">08:00 — 20:00</span></dd>
-            <dt>定休</dt><dd>月曜日、第三火曜日</dd>
-            <dt>電話</dt><dd class="num">03 — 6233 — 0×××</dd>
-            <dt>予約</dt><dd>Web 予約・お電話 どちらも</dd>
+            <div><dt>所在</dt><dd>東京都新宿区神楽坂<wbr>◯-三-七<br>蒼ハウス　地下一階・屋上</dd></div>
+            <div><dt>最寄</dt><dd>東京メトロ神楽坂駅から<wbr>徒歩三分</dd></div>
+            <div><dt>営業</dt><dd class="num">火〜金　07:00 — 22:00<br>土・日　08:00 — 20:00</dd></div>
+            <div><dt>定休</dt><dd>月曜日、第三火曜日</dd></div>
+            <div id="yoyaku"><dt>電話</dt><dd class="num">03-6233-0×××</dd></div>
+            <div><dt>予約</dt><dd>Web予約・お電話のどちらでも</dd></div>
           </dl>
         </div>
 
         <aside class="mochimono" aria-labelledby="mochi-title">
           <h3 id="mochi-title">お持ち物<small>WHAT TO BRING</small></h3>
           <ul>
-            <li>水分補給用の水筒
-              <small>受付に常温水・白湯ご用意あり</small>
-            </li>
-            <li>ご自身のスキンケア用品
-              <small>シャワー後の保湿に</small>
-            </li>
-            <li class="rental">館内着・タオル（貸出無料）
-              <small>麻と綿の生成り。手ぶらでお越しください</small>
-            </li>
-            <li class="rental">サウナハット（貸出 ¥200）
-              <small>頭部を熱から守ります</small>
-            </li>
-            <li class="rental">ピラティスマット（貸出無料）
-              <small>マイマットの持ち込みも可</small>
-            </li>
+            <li>水分補給用の水筒<small>受付に常温水・白湯ご用意あり</small></li>
+            <li>ご自身のスキンケア用品<small>シャワー後の保湿に</small></li>
+            <li class="rental">館内着・タオル（貸出無料）<small>麻と綿の生成り。<wbr>手ぶらでお越しください</small></li>
+            <li class="rental">サウナハット（貸出 ¥200）<small>頭部を熱から守ります</small></li>
+            <li class="rental">ピラティスマット（貸出無料）<small>マイマットの持ち込みも可</small></li>
           </ul>
-          <p class="mochimono-note">
-            水着・タトゥーカバーは不要です。館内着のままサウナ・水風呂・外気浴をお楽しみいただけます。
-          </p>
+          <p class="mochimono-note">水着・タトゥーカバーは<wbr>不要です。館内着の<wbr>まま<wbr>サウナ・水風呂・外気浴を<wbr>お楽しみ<wbr>いただけます。</p>
         </aside>
 
       </div>
@@ -1469,56 +980,115 @@
 
   <!-- ─── 招きCTA ─── -->
   <section id="invite" class="invite" aria-labelledby="invite-title">
-    <h2 id="invite-title">
-      静かな一日を、<br>
-      お預けください。
-    </h2>
-    <p>
-      初めての方には、館内をご案内するお時間を設けております。<br>
-      ご都合のよい日に、どうぞ蒼へお越しください。
-    </p>
+    <h2 id="invite-title">静かな一日を、<br>お預けください。</h2>
+    <p>初めての方には、館内をご案内する<wbr>お時間を設けております。<br>ご都合のよい日に、<wbr>どうぞ蒼へお越しください。</p>
     <div class="invite-actions">
-      <a href="#" class="primary">ご予約</a>
-      <a href="#">見学のご案内</a>
+      <a href="#yoyaku" class="btn primary">ご予約</a>
+      <a href="#access" class="btn">見学のご案内</a>
     </div>
   </section>
 
 </main>
 
-<footer>
-  <div>
-    <a class="brand" href="#">
-      蒼
-      <small>AOI WELLNESS HOUSE</small>
-    </a>
-  </div>
-  <ul class="links">
-    <li>施設のこと</li>
-    <li>ととのう</li>
-    <li>クラス</li>
-    <li>ご利用案内</li>
-    <li>案内する人</li>
-    <li>ご案内</li>
-  </ul>
-  <div class="copyr">© 令和六年 蒼 AOI WELLNESS HOUSE ─ A FICTITIOUS RETREAT FOR DESIGN STUDY</div>
+<footer class="site-foot">
+  <a class="brand" href="#top" aria-label="蒼 AOI WELLNESS HOUSE">蒼<small>AOI WELLNESS HOUSE</small></a>
+  <nav class="foot-nav" aria-label="フッター">
+    <ul>
+      <li><a href="#shisetsu">施設のこと</a></li>
+      <li><a href="#flow">ととのう</a></li>
+      <li><a href="#classes">クラス</a></li>
+      <li><a href="#pricing">ご利用案内</a></li>
+      <li><a href="#staff">案内する人</a></li>
+      <li><a href="#access">ご案内</a></li>
+    </ul>
+  </nav>
+  <div class="copyr">© 令和六年　蒼 AOI WELLNESS HOUSE ― A FICTITIOUS RETREAT FOR DESIGN STUDY</div>
 </footer>
 
 <script>
-  // 軽い手書き感のためのIntersection（湯気以外の reveal は scroll-trigger）
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting){
-          e.target.style.animationPlayState='running';
-          io.unobserve(e.target);
-        }
-      });
-    },{threshold:.08});
-    document.querySelectorAll('.reveal').forEach(el=>{
-      el.style.animationPlayState='paused';
-      io.observe(el);
-    });
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+
+  // メニュー：行き先を選んだら閉じる。横並びになる幅へ広がったときも閉じておく
+  const menu = document.getElementById('site-menu');
+  const close = () => menu.matches(':popover-open') && menu.hidePopover();
+  menu.addEventListener('click', e => e.target.closest('a') && close());
+  matchMedia('(min-width:760px)').addEventListener('change', close);
+
+  // 画面に入ったものを一度だけ知らせる。上の余白を大きく取り、一気に通り過ぎたものも拾う
+  const seen = (els, bottom, run) => {
+    const io = new IntersectionObserver(list => list.forEach(e => {
+      if (e.isIntersecting) { io.unobserve(e.target); run(e.target); }
+    }), { rootMargin: `99999px 0px ${bottom} 0px` });
+    els.forEach(el => io.observe(el));
+  };
+
+  if (!calm.matches) {
+    document.documentElement.classList.add('js');
+    seen(document.querySelectorAll('.reveal'), '-8%', el => el.classList.add('in'));
   }
+
+  // 五つの丸に張る水。水位がばねで目標へ寄り、水面は揺れてから静まって止まる
+  // 動きの手本：UI Moments「Tide Progress」（MIT License, Copyright (c) 2026 guanmo-ai）
+  const flow = document.querySelector('.flow');
+  const tides = [...flow.querySelectorAll('.circle')].map((box, i, all) => {
+    box.insertAdjacentHTML('beforeend', `<svg class="mizu" viewBox="0 0 100 100"><clipPath id="mizu${i}"><path/></clipPath><g clip-path="url(#mizu${i})"><rect width="100" height="100"/><g transform="translate(26 26) scale(2)">${box.firstElementChild.innerHTML}</g></g></svg>`);
+    return { box, line: box.querySelector(`#mizu${i} path`), goal: (i + 1) / all.length, target: 0, level: 0, v: 0, slosh: 0, phase: i * 1.3, on: false };
+  });
+  flow.classList.add('has-mizu');
+
+  const draw = t => {
+    const tilt = clamp(t.v * .5, -.25, .25) * 100;
+    let d = 'M0 100';
+    for (let x = 0; x <= 100; x += 5) {
+      d += `L${x} ${(100 - t.level * 100 + Math.sin(x / 100 * Math.PI * 2.2 + t.phase) * t.slosh * 100 + (x / 100 - .5) * tilt).toFixed(2)}`;
+    }
+    t.line.setAttribute('d', d + 'L100 100Z');
+  };
+
+  let frame = 0, last = 0;
+  const step = now => {
+    const dt = clamp((now - last) / 1000, 0, .034);
+    last = now;
+    for (const t of tides) {
+      if (!t.on) continue;
+      t.v += (46 * (t.target - t.level) - 10.5 * t.v) * dt;
+      t.level = clamp(t.level + t.v * dt, 0, 1);
+      t.slosh += (Math.min(.09, Math.abs(t.v) * .22) - t.slosh) * Math.min(1, dt * 1.8);
+      t.phase += dt * (2.2 + Math.abs(t.v) * 6);
+      if (Math.abs(t.v) < .002 && t.slosh < .002 && Math.abs(t.target - t.level) < .002) {
+        Object.assign(t, { on: false, level: t.target, v: 0, slosh: 0 });
+      }
+      draw(t);
+    }
+    frame = tides.some(t => t.on) ? requestAnimationFrame(step) : 0;
+  };
+  const wake = t => {
+    if (calm.matches) { Object.assign(t, { level: t.target, v: 0, slosh: 0 }); return draw(t); }
+    t.on = true;
+    if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
+  };
+  const fill = t => { t.target = t.goal; wake(t); };
+
+  tides.forEach(draw);
+  if (calm.matches) tides.forEach(fill);
+  else {
+    // 横に並ぶ幅では左から順に、縦に並ぶ幅では目に入った丸から満ちる
+    const row = matchMedia('(min-width:1000px)');
+    seen(tides.map(t => t.box), '-14%', box => {
+      const i = tides.findIndex(t => t.box === box);
+      setTimeout(fill, row.matches ? i * 160 : 80, tides[i]);
+    });
+    // 触れると一度沈んで揺れ、また静まる
+    tides.forEach(t => t.box.addEventListener('pointerenter', () => {
+      if (!t.target) return;
+      t.v -= 1.6;
+      t.slosh = .06;
+      wake(t);
+    }));
+  }
+})();
 </script>
 </body>
 </html>
